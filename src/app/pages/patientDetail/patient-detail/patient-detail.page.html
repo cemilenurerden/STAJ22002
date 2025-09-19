@@ -1,0 +1,325 @@
+<ion-header [translucent]="true">
+  <ion-toolbar style="--background: #265994">
+    <ion-buttons slot="start">
+      <ion-icon
+        name="arrow-back-outline"
+        color="white"
+        (click)="goBack()"
+        style="
+          cursor: pointer;
+          font-size: 30px;
+          margin-top: 15px;
+          margin-bottom: 15px;
+        "
+      ></ion-icon>
+    </ion-buttons>
+    <ion-title style="color: white; font-size: 20px">Hasta Detayı</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div style="padding: 20px; max-width: 800px; margin: 0 auto">
+    <div *ngIf="selectedPatient" class="patient-card">
+      <div class="patient-card__header">
+        <ion-avatar class="patient-card__avatar">
+          <img
+            [src]="getProfileImage(patient?.gender || selectedPatient?.cinsiyetBeyanDsc)"
+            [alt]="patient?.firstName || selectedPatient?.hastaAdiSoyadi || ''"
+            style="width: 100%; height: 100%; object-fit: cover"
+          />
+        </ion-avatar>
+        <div class="patient-card__title">
+          <h1>{{selectedPatient.hastaAdiSoyadi}}</h1>
+          <div class="patient-card__meta">
+            <span
+              ><ion-icon name="calendar-outline"></ion-icon
+              >{{selectedPatient.dogumTarihiBeyanDsc}}</span
+            >
+            <span
+              ><ion-icon name="person-outline"></ion-icon
+              >{{selectedPatient.cinsiyetBeyanDsc}}</span
+            >
+            <span
+              ><ion-icon name="time-outline"></ion-icon
+              >{{selectedPatient.muayeneBaslangicTarihi}}</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="patient-card__actions">
+        <ion-button
+          fill="outline"
+          size="small"
+          (click)="editPatient()"
+          class="btn-edit"
+        >
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Hasta Düzenle
+        </ion-button>
+        <ion-button
+          fill="solid"
+          size="small"
+          (click)="toggleAddMeasurement()"
+          class="btn-add"
+        >
+          <ion-icon name="add-outline" slot="start"></ion-icon>
+          {{showAddMeasurement ? 'İptal' : 'Yeni Ölçüm'}}
+        </ion-button>
+        <ion-button
+          fill="outline"
+          size="small"
+          (click)="goToPercentilChart(persentilList[0])"
+          class="btn-chart"
+        >
+          <ion-icon name="bar-chart-outline" slot="start"></ion-icon>
+          Grafik Göster
+        </ion-button>
+      </div>
+    </div>
+    <ion-toolbar  *ngIf="showAddMeasurement" class="form-container">
+      <!-- Yeni Ölçüm Ekle -->
+      <div
+       
+        style="
+          background: white;
+          border-radius: 15px;
+          padding: 25px;
+          margin-bottom: 25px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        "
+      >
+        <h3 style="color: #6a4c93; margin: 0 0 20px 0; font-size: 20px">
+          <ion-icon
+            name="add-circle-outline"
+            style="margin-right: 10px"
+          ></ion-icon>
+          Yeni Ölçüm Ekle
+        </h3>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+          "
+        >
+          <!-- Yaş (ay) — yasAy'a bağlı -->
+          <ion-item style="--border-radius: 10px; --background: #f8f9fa">
+            <ion-label
+              position="stacked"
+              style="color: #6a4c93; font-weight: 500; font-size: 16px"
+            >
+              Yaş (ay)
+            </ion-label>
+            <ion-input
+              type="number"
+              placeholder="Örn: 6"
+              [(ngModel)]="yasAy"
+              min="0"
+              max="36"
+              style="--placeholder-color: #adb5bd; --placeholder-opacity: 0.7"
+            >
+            </ion-input>
+          </ion-item>
+
+          <ion-item style="--border-radius: 10px; --background: #f8f9fa">
+            <ion-label
+              position="stacked"
+              style="color: #6a4c93; font-weight: 500; font-size: 16px"
+            >
+              Kilo (kg)
+            </ion-label>
+            <ion-input
+              type="number"
+              placeholder="Örn: 3.5"
+              [(ngModel)]="kiloKg"
+              style="--placeholder-color: #adb5bd; --placeholder-opacity: 0.7"
+            >
+            </ion-input>
+          </ion-item>
+
+          <ion-item style="--border-radius: 10px; --background: #f8f9fa">
+            <ion-label
+              position="stacked"
+              style="color: #6a4c93; font-weight: 500; font-size: 16px"
+            >
+              Boy (cm)
+            </ion-label>
+            <ion-input
+              type="number"
+              placeholder="Örn: 52"
+              [(ngModel)]="boyCm"
+              style="--placeholder-color: #adb5bd; --placeholder-opacity: 0.7"
+            >
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Cinsiyet -->
+        <ion-item>
+          <ion-label>Cinsiyet</ion-label>
+          <ion-select
+            interface="popover"
+            placeholder="Seçiniz"
+            [(ngModel)]="cinsiyet"
+            name="cinsiyet"
+          >
+            <ion-select-option value="Erkek">Erkek</ion-select-option>
+            <ion-select-option value="Kadın">Kadın</ion-select-option>
+          </ion-select>
+              </ion-item
+        >
+
+        <div style="margin-bottom: 20px">
+          <ion-item style="--border-radius: 10px; --background: #f8f9fa">
+            <ion-label
+              position="stacked"
+              style="color: #6a4c93; font-weight: 500; font-size: 16px"
+            >
+              Kafa Çevresi (cm)
+            </ion-label>
+            <ion-input
+              type="number"
+              placeholder="Örn: 35"
+              [(ngModel)]="basCevreCm"
+              style="--placeholder-color: #adb5bd; --placeholder-opacity: 0.7"
+            >
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <!-- Ölçüm Tarihi -->
+        <ion-item lines="full">
+          <ion-label style="font-weight: bold" color="primary"
+            >Ölçüm Tarihi *:</ion-label
+          >
+          <ion-datetime-button datetime="datetime1"></ion-datetime-button>
+          <ion-modal [keepContentsMounted]="true">
+            <ng-template>
+              <ion-datetime
+                #datetime1
+                [showDefaultButtons]="true"
+                [(ngModel)]="persentilOlcumTarih"
+                displayFormat="DD/MM/YYYY HH:mm"
+                cancelText="İptal"
+                doneText="Tamam"
+                id="datetime1"
+                presentation="date-time"
+              >
+              </ion-datetime>
+            </ng-template>
+          </ion-modal>
+          </ion-item>
+
+        <ion-item lines="full">
+          <ion-label position="stacked">Boy Persentili</ion-label>
+          <ion-input
+            type="number"
+            placeholder="Örn: 50"
+            [(ngModel)]="persentilBoy"
+            style="--placeholder-color: #adb5bd; --placeholder-opacity: 0.7"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-label position="stacked">Kilo Persentili</ion-label>
+          <ion-input
+            type="number"
+            placeholder="Örn: 45"
+            [(ngModel)]="persentilKilo"
+            style="--placeholder-color: #adb5bd; --placeholder-opacity: 0.7"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item lines="full">
+          <ion-label position="stacked">Baş Çevresi Persentili</ion-label>
+          <ion-input
+            type="number"
+            placeholder="Örn: 55"
+            [(ngModel)]="persentilBasCevre"
+            style="--placeholder-color: #adb5bd; --placeholder-opacity: 0.7"
+          ></ion-input>
+        </ion-item>
+
+        <!-- Aktif -->
+        <ion-item>
+          <ion-label>Aktif</ion-label>
+          <ion-toggle
+            [checked]="aktif === 1"
+            (ionChange)="aktif = $event.detail.checked ? 1 : 0"
+          ></ion-toggle>
+        </ion-item>
+
+        <div style="text-align: center">
+          <ion-button
+            *ngIf="!edit"
+            expand="block"
+            shape="round"
+            color="primary"
+            (click)="saveOrUpdatePersentilForm()"
+            style="
+              height: 50px;
+              font-size: 16px;
+              font-weight: 500;
+              --background: #6a4c93;
+            "
+          >
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            Ölçümü Kaydet
+          </ion-button>
+
+          <ion-button
+            *ngIf="edit"
+            expand="block"
+            shape="round"
+            color="primary"
+            (click)="saveOrUpdatePersentilForm(true, selectedPersentil)"
+            style="
+              height: 50px;
+              font-size: 16px;
+              font-weight: 500;
+              --background: #6a4c93;
+            "
+          >
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            Düzenlemeyi Kaydet
+          </ion-button>
+        </div>
+      </div>
+    </ion-toolbar>
+
+    <div style=" min-height: 900px;"
+  style="
+    background-color:#f8f9fa; border-radius:10px; padding:10px; margin-bottom:10px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.1);
+  "
+  class="measurement-table"
+>
+  <table class="table">
+    <thead>
+      <tr>
+        
+        <th>Persentil Baş Çevre</th>
+        <th>Persentil Boy</th>
+        <th>Persentil Kilo</th>
+        <th>Cinsiyet</th>
+        <th>Persentil Ölçüm Tarihi</th>
+        <th>Yaş (ay)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let per of persentilList; index as i" (click)="openActionSheet(per)">
+        
+        <td style="padding: 15px 15px;">{{ per.persentilBasCevre }}</td>
+        <td style="padding: 15px 15px;">{{ per.persentilBoy }}</td>
+        <td style="padding: 15px 15px;">{{ per.persentilKilo }}</td>
+        <td style="padding: 15px 15px;">{{ per.cinsiyet }}</td>
+        <td style="padding: 15px 15px;">{{ per.persentilOlcumTarih }}</td>
+        <td style="padding: 15px 15px;">{{ per.yasAy }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  </div>
+</ion-content>

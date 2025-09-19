@@ -1,0 +1,199 @@
+/* Form Card Styles */
+.form-card {
+  background: var(--ion-card-background);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px var(--ion-shadow-color);
+  border: 1px solid var(--ion-border-color);
+  transition: all 0.3s ease;
+}
+
+.form-title {
+  color: var(--ion-color-primary);
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Form Items */
+.form-input-item {
+  --border-radius: 10px;
+  margin-bottom: 15px;
+  --background: var(--ion-background-color);
+  --border-color: var(--ion-border-color);
+  --color: var(--ion-text-color);
+  transition: all 0.3s ease;
+}
+
+.form-label {
+  color: var(--ion-color-primary) !important;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.form-input-item ion-input, 
+.form-input-item ion-select {
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--ion-text-color-secondary);
+  --placeholder-opacity: 0.7;
+}
+
+/* Age Range Item Special Styling */
+.age-range-item {
+  --background: var(--ion-background-color);
+  border: 2px solid transparent;
+  box-shadow: 0 4px 15px var(--ion-shadow-color);
+}
+
+/* Age Range Section */
+.age-range-container {
+  text-align: center;
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(var(--ion-color-primary-rgb), 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.1);
+}
+
+.age-info {
+  color: var(--ion-color-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.age-info-icon {
+  color: var(--ion-color-primary);
+  font-size: 18px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.age-range-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding: 0 10px;
+  
+  span {
+    color: var(--ion-text-color-secondary);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+/* Error Messages */
+.error-message {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 5px;
+  margin-left: 10px;
+}
+
+/* Save Button */
+.save-button-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+ion-button {
+  height: 50px;
+  font-size: 16px;
+  font-weight: 500;
+  --border-radius: 25px;
+}
+
+/* Dark Theme Adjustments */
+.dark-theme {
+  .form-card {
+    background: rgba(40, 40, 40, 0.95);
+    border-color: #404040;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  
+  .form-title {
+    color: #8b5cf6;
+  }
+  
+  .form-input-item {
+    --background: rgba(50, 50, 50, 0.9);
+    --border-color: #505050;
+  }
+  
+  .form-label {
+    color: #8b5cf6 !important;
+  }
+  
+  .form-input-item ion-input, 
+  .form-input-item ion-select {
+    --background: rgba(60, 60, 60, 0.9);
+    --color: #ffffff;
+    --placeholder-color: #a0a0a0;
+  }
+  
+  .age-range-item {
+    --background: rgba(45, 45, 45, 0.9);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+  
+  .age-range-container {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: rgba(139, 92, 246, 0.2);
+  }
+  
+  .age-info {
+    color: #8b5cf6;
+  }
+  
+  .age-range-labels span {
+    color: #a0a0a0;
+  }
+}
+
+/* Light Theme Adjustments */
+.light-theme {
+  .form-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #f0f0f0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  
+  .form-title {
+    color: #4c346d;
+  }
+  
+  .form-input-item {
+    --background: #f8f9fa;
+    --border-color: #e9ecef;
+  }
+  
+  .form-label {
+    color: #6a4c93 !important;
+  }
+  
+  .form-input-item ion-input, 
+  .form-input-item ion-select {
+    --background: #f8f9fa;
+    --color: #333;
+    --placeholder-color: #adb5bd;
+  }
+  
+  .age-range-item {
+    --background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    box-shadow: 0 4px 15px rgba(106, 76, 147, 0.1);
+  }
+  
+  .age-range-container {
+    background: rgba(106, 76, 147, 0.05);
+    border-color: rgba(106, 76, 147, 0.1);
+  }
+  
+  .age-info {
+    color: #6a4c93;
+  }
+  
+  .age-range-labels span {
+    color: #6c757d;
+  }
+}

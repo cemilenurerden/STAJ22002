@@ -1,0 +1,124 @@
+<ion-content [fullscreen]="true" class="no-header" [scrollY]="false" [scrollX]="false">
+  <div class="intro-container">
+    <div class="slides-wrapper">
+      <div class="slides-container" [style.transform]="'translateX(' + translateX + 'px)'">
+
+        <!-- Slide 1 -->
+        <div class="slide">
+          <div class="slide-content">
+            <h1 class="welcome-title" style="font-size: 30px;">Gebelik Takip ve Bebek Gelişim Asistanı'na Hoş Geldiniz!</h1>
+            <div class="info-card">
+              <div class="info-content">
+                <p class="info-text">Bu uygulama, bebek ve çocukların boy-kilo persentil ölçümlerini hızlı ve güvenilir şekilde yapmanız için geliştirilmiştir.</p>
+              </div>
+            </div>
+          </div>
+          <div class="first-slide-background">
+            <img src="assets/icon/b.png" alt="Background Image" class="first-slide-bg-image">
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <div class="slide-content signup-content">
+            <div class="signup-header">
+              <ion-button fill="clear" class="back-button" (click)="goToSlide(currentSlide - 1)">Geri</ion-button>
+            </div>
+
+            <div class="signup-card">
+              <div class="signup-form-header">
+                <p class="signup-subtitle">Lütfen giriş yapın</p>
+              </div>
+
+              <form class="signup-form">
+                <div class="input-group">
+                  <ion-input 
+                    type="email" 
+                    placeholder="Kullanıcı Adı"
+                    fill="outline"
+                    class="custom-input"
+                    [(ngModel)]="username"
+                    name="username">
+                  </ion-input>
+                </div>
+
+                <div class="input-group">
+                  <ion-input 
+                    type="password" 
+                    placeholder="Şifre"
+                    fill="outline"
+                    class="custom-input"
+                    [(ngModel)]="password"
+                    name="password">
+                  </ion-input>
+                </div>
+
+                
+
+                <div class="remember-row" style="display: flex; align-items: center; gap: 8px; justify-content: space-between; margin-top: 6px; width: 100%;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <ion-checkbox class="remember-checkbox" [(ngModel)]="rememberMe" name="rememberMe"></ion-checkbox>
+                    <span style="font-size: 14px; color: #666;">Beni hatırla</span>
+                  </div>
+                  <a href="#" class="forgot-link">Şifremi unuttum?</a>
+                </div>
+                 <div *ngIf="currentSlide < totalSlides - 1">
+                  <ion-button fill="clear" class="login-btn" (click)="login()">Giriş Yap</ion-button>
+                </div>
+              </form>
+              <div class="second-slide-vector">
+                <img src="assets/icon/a.png" alt="Vector Background" class="second-slide-vector-image">
+              </div>
+
+              <div class="second-slide-illustration">
+                <img src="assets/icon/Illustration.png" alt="Medical Professional" class="second-slide-image">
+              </div>
+            </div>
+
+            <!-- bottom illustration (restored) -->
+            <div class="second-slide-illustration">
+              <img src="assets/icon/Illustration.png" alt="Illustration" class="second-slide-image">
+            </div>
+            <div class="second-slide-vector">
+              <img src="assets/icon/c.png" alt="Vector" class="second-slide-vector-image">
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide slide-three">
+          <div class="third-slide-d-image">
+            <img src="./assets/icon/d.png" alt="D Image" class="third-slide-d-img">
+          </div>
+
+          <div class="welcome-message-container">
+            <div class="welcome-message-box">
+              <h2 class="welcome-text" [innerHTML]="getWelcomeMessage()"></h2>
+            </div>
+          </div>
+
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pagination Dots -->
+    <div class="pagination-dots">
+      <span class="dot" [class.active]="currentSlide === 0" (click)="goToSlide(0)"></span>
+      <span class="dot" [class.active]="currentSlide === 1" (click)="goToSlide(1)"></span>
+      <span class="dot" [class.active]="currentSlide === 2" (click)="goToSlide(2)"></span>
+    </div>
+
+    <div class="next-button-container" *ngIf="currentSlide < totalSlides - 1 && currentSlide !== 1">
+      <ion-button fill="clear" class="next-button" (click)="nextSlide()">Devam</ion-button>
+    </div>
+
+   
+
+    <!-- Hadi Başlayalım butonu - sadece son slide'da göster -->
+    <div class="start-now-button-container" *ngIf="currentSlide === totalSlides - 1">
+      <ion-button class="start-now-button" (click)="continueToApp()">Hadi Başlayalım</ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,189 @@
+<ion-header [translucent]="true">
+  <ion-toolbar style="--background: #265994">
+    <ion-buttons slot="start">
+      <ion-icon
+        name="arrow-back-outline"
+        color="white"
+        (click)="goHome()"
+        style="cursor: pointer; font-size: 30px; margin-top: 15px; margin-bottom: 15px;"
+      ></ion-icon>
+    </ion-buttons>
+    <ion-title style="color: white; font-size: 20px">
+      {{ languageService.getText('percentileTrackingg') }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div style="padding: 20px">
+    <ion-segment [(ngModel)]="segmentVal" (ionChange)="onSegmentChange($event)">
+      <ion-segment-button value="servis">Servis</ion-segment-button>
+      <ion-segment-button value="poliklinik">Poliklinik</ion-segment-button>
+    </ion-segment>
+
+    <!-- POLİKLİNİK BİRİMİ -->
+    <div *ngIf="segmentVal === 'poliklinik'" class="birim-select-container">
+      <!-- tetikleyici -->
+      <ion-item button id="poliklinik-trigger" class="birim-select" lines="full">
+        <ion-label>Poliklinik Birimi Seçiniz</ion-label>
+        <ion-note slot="end">
+          {{ getPoliklinikSelectedLabel() }}
+        </ion-note>
+      </ion-item>
+
+      <!-- popover (beyaz tema için class) -->
+      <ion-popover
+        class="white-popover"
+        trigger="poliklinik-trigger"
+        [dismissOnSelect]="false"
+        size="auto"
+        (didDismiss)="resetPoliklinikSearch()"
+      >
+        <ng-template>
+          <ion-content class="ion-padding">
+            <ion-searchbar
+              placeholder="Ara..."
+              debounce="100"
+              (ionInput)="onPoliklinikSearch($event)"
+              class="popover-searchbar"
+            ></ion-searchbar>
+
+            <ion-list class="popover-list" inset="true">
+              <ion-item
+                button
+                detail="false"
+                *ngFor="let b of filteredPoliklinikList"
+                (click)="onPoliklinikSelect(b.birimId, $event)"
+                class="popover-item"
+              >
+                {{ b.adi }}
+              </ion-item>
+
+              <ion-item *ngIf="filteredPoliklinikList.length === 0" class="popover-item">
+                <ion-note>Sonuç bulunamadı</ion-note>
+              </ion-item>
+            </ion-list>
+          </ion-content>
+        </ng-template>
+      </ion-popover>
+    </div>
+
+    <!-- SERVİS BİRİMİ -->
+    <div *ngIf="segmentVal === 'servis'" class="birim-select-container">
+      <!-- tetikleyici -->
+      <ion-item button id="servis-trigger" class="birim-select" lines="full">
+        <ion-label>Servis Birimi Seçiniz</ion-label>
+        <ion-note slot="end">
+          {{ getServisSelectedLabel() }}
+        </ion-note>
+      </ion-item>
+
+      <!-- popover (beyaz tema için class) -->
+      <ion-popover
+        class="white-popover"
+        trigger="servis-trigger"
+        [dismissOnSelect]="false"
+        size="auto"
+        (didDismiss)="resetServisSearch()"
+      >
+        <ng-template>
+          <ion-content class="ion-padding">
+            <ion-searchbar
+              placeholder="Ara..."
+              debounce="100"
+              (ionInput)="onServisSearch($event)"
+              class="popover-searchbar"
+            ></ion-searchbar>
+
+            <ion-list class="popover-list" inset="true">
+              <ion-item
+                button
+                detail="false"
+                *ngFor="let s of filteredServisList"
+                (click)="onServisSelect(s.birimId, $event)"
+                class="popover-item"
+              >
+                {{ s.adi }}
+              </ion-item>
+
+              <!-- <ion-item *ngIf="filteredServisList.length === 0" class="popover-item">
+                <ion-note>Sonuç bulunamadı</ion-note>
+              </ion-item> -->
+            </ion-list>
+          </ion-content>
+        </ng-template>
+      </ion-popover>
+    </div>
+
+    <!-- Hasta arama -->
+    <ion-searchbar
+      placeholder="{{ languageService.getText('searchPatients') }}..."
+      [(ngModel)]="searchTerm"
+      (ionInput)="segmentVal === 'servis' || segmentVal === 'poliklinik' ? filterPatientList() : filterPatients()"
+      class="patient-searchbar"
+    >
+    </ion-searchbar>
+
+    <!-- Hasta Listeleri -->
+    <div *ngIf="segmentVal === 'servis' && patientList.length > 0; else noPatients"
+         style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 5px;">
+      <ion-card *ngFor="let patient of patientList" (click)="viewPatient(patient)"
+                style="border-radius: 12px; margin: 1px; box-shadow: 0 2px 8px rgba(0,0,0,.1); height: fit-content;">
+        <ion-card-header style="padding: 15px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <ion-avatar style="width: 40px; height: 40px; background: #6a4c93; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0;">
+              <img [src]="getProfileImage(patient.gender || patient.cinsiyetAciklama)"
+                   [alt]="patient.hastaAdiSoyadi || patient.firstName"
+                   style="width: 100%; height: 100%; object-fit: cover" />
+            </ion-avatar>
+            <div style="flex: 1; min-width: 0;">
+              <ion-card-title style="color: #6a4c93; font-size: 16px; font-weight: 600; margin: 0; line-height: 1.2;">
+                {{ patient.hastaAdiSoyadi || (patient.firstName + ' ' + patient.lastName) }}
+              </ion-card-title>
+              <ion-card-subtitle style="color: #666; margin: 5px 0 0 0; font-size: 13px; line-height: 1.2;">
+                {{ patient.dogumTarihiBeyanDsc || (patient.age + ' yaş') }} •
+                {{ patient.cinsiyetAciklama || patient.gender }}
+              </ion-card-subtitle>
+            </div>
+          </div>
+        </ion-card-header>
+        <ion-card-content style="padding: 0 15px 15px 15px;"></ion-card-content>
+      </ion-card>
+    </div>
+
+    <div *ngIf="segmentVal === 'poliklinik' && patientList.length > 0; else noPatients"
+         style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 5px;">
+      <ion-card *ngFor="let patient of patientList" (click)="viewPatient(patient)"
+                style="border-radius: 12px; margin: 1px; box-shadow: 0 2px 8px rgba(0,0,0,.1); height: fit-content;">
+        <ion-card-header style="padding: 15px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <ion-avatar style="width: 40px; height: 40px; background: #6a4c93; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0;">
+              <img [src]="getProfileImage(patient.gender || patient.cinsiyetAciklama)"
+                   [alt]="patient.hastaAdiSoyadi || patient.firstName"
+                   style="width: 100%; height: 100%; object-fit: cover" />
+            </ion-avatar>
+            <div style="flex: 1; min-width: 0;">
+              <ion-card-title style="color: #6a4c93; font-size: 16px; font-weight: 600; margin: 0; line-height: 1.2;">
+                {{ patient.hastaAdiSoyadi || (patient.firstName + ' ' + patient.lastName) }}
+              </ion-card-title>
+              <ion-card-subtitle style="color: #666; margin: 5px 0 0 0; font-size: 13px; line-height: 1.2;">
+                {{ patient.dogumTarihiBeyanDsc || (patient.age + ' yaş') }} •
+                {{ patient.cinsiyetAciklama || patient.gender }}
+              </ion-card-subtitle>
+            </div>
+          </div>
+        </ion-card-header>
+        <ion-card-content style="padding: 0 15px 15px 15px;"></ion-card-content>
+      </ion-card>
+    </div>
+
+    <ng-template #noPatients>
+      <div style="text-align: center; padding: 50px 20px">
+        <ion-icon name="people-outline" style="font-size: 80px; color: #ccc"></ion-icon>
+        <h3 style="color: #666; margin: 20px 0 10px 0">
+          {{ segmentVal === 'servis' ? 'Servis hastası bulunamadı' : 'Poliklinik hastası bulunamadı' }}
+        </h3>
+      </div>
+    </ng-template>
+  </div>
+</ion-content>

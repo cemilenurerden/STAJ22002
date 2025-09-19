@@ -1,0 +1,36 @@
+.guide-content {
+  --background: #f3f4f6;
+}
+
+.guide-list {
+  background: transparent !important;
+}
+
+ion-item {
+  --background: #ffffff;
+  padding-left: 0;
+}
+
+ion-item h2 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+ion-item p {
+  margin: 0 0 6px 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* FAQ spacing: Q and A close; blocks spaced apart */
+.faq-block p {
+  margin: 2px 0; /* Q and A birbirine yakın */
+}
+
+.faq-block .gap {
+  margin-top: 10px; /* bloklar arasında boşluk */
+}
+
+

@@ -1,0 +1,85 @@
+// Custom Theme Toggle Styles - Small Version
+.theme-toggle-small {
+  width: 60px;
+  height: 30px;
+  background: #e0e0e0;
+  border-radius: 15px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.toggle-slider {
+  width: 26px;
+  height: 26px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  
+  ion-icon {
+    color: #ff9800;
+    transition: all 0.3s ease;
+  }
+  
+  &.dark {
+    transform: translateX(30px);
+    background: #2b4a91;
+    
+    ion-icon {
+      color: white;
+    }
+  }
+}
+
+.theme-toggle-small {
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Settings page theme support */
+.settings-container {
+  transition: all 0.3s ease;
+}
+
+.settings-header {
+  transition: all 0.3s ease;
+}
+
+.settings-card {
+  transition: all 0.3s ease;
+}
+
+.settings-item {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: var(--ion-border-color);
+  }
+}
+
+/* Dark theme specific adjustments */
+.dark-theme {
+  .settings-container {
+    color: var(--ion-text-color);
+  }
+  
+  .settings-card {
+    border: 1px solid var(--ion-border-color);
+  }
+  
+  .settings-item {
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+}
+
+

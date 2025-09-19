@@ -1,0 +1,26 @@
+.contact-content { --background: #f3f4f6; }
+.contact-list { background: transparent !important; }
+
+ion-item { --background: #ffffff; }
+ion-item h2 { margin: 0 0 6px 0; font-size: 16px; font-weight: 600; color: #1f2937; }
+ion-item p { margin: 0; font-size: 14px; color: #4b5563; }
+
+.feedback-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.feedback-card h3 { margin: 0 0 8px 0; font-size: 16px; font-weight: 600; color: #1f2937; }
+.feedback-card .hint { margin: 0 0 12px 0; font-size: 13px; color: #6b7280; }
+.feedback-card ion-textarea { --background: #f9fafb; border-radius: 8px; margin-bottom: 12px; }
+
+/* Debug button styling */
+.feedback-card ion-button[color="secondary"] {
+  --border-color: #6b7280;
+  --color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+}
+

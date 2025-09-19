@@ -1,0 +1,159 @@
+.radio-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.radio-align {
+  margin-left: auto;
+}
+
+/* Force white background for this modal page */
+ion-content {
+  --background: #ffffff !important;
+}
+
+/* Ensure list and items do not inherit any gradient */
+ion-list,
+ion-item {
+  --background: #ffffff !important;
+}
+
+/* Dark gray background for search input */
+ion-searchbar {
+  --background: #444444;
+  --color: #ffffff;
+  --placeholder-color: #cccccc;
+  --icon-color: #cccccc;
+}
+
+/* Modern list styles */
+.modern-list {
+  padding: 8px 12px;
+}
+
+.modern-item {
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1px solid #d6d6d6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.modern-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.modern-item.selected {
+  border-color: #2b4a91;
+  box-shadow: 0 6px 16px rgba(43, 74, 145, 0.15);
+  background-color: #f7faff;
+}
+
+.modern-label {
+  font-weight: 500;
+  font-size: 15px;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Modern Footer Styles */
+.modern-footer {
+  background: linear-gradient(135deg, #90b6e0 0%, #779dda 100%);
+  padding: 16px;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.footer-section {
+  margin-bottom: 16px;
+}
+
+.footer-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 8px 0;
+}
+
+.footer-label {
+  color: white !important;
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: 12px;
+  min-width: 80px;
+}
+
+.modern-datetime-btn {
+  --background: rgba(255, 255, 255, 0.2);
+  --color: white;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.modern-select {
+  --background: rgba(255, 255, 255, 0.2);
+  --color: white;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  min-width: 200px;
+}
+
+.footer-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.selection-info {
+  flex: 1;
+}
+
+.selected-text {
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  display: block;
+}
+
+.placeholder-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+  font-size: 14px;
+  display: block;
+}
+
+.modern-select-btn {
+  --background: linear-gradient(135deg, #a77fb1 0%, #a3a343 100%);
+  --color: white;
+  --border-radius: 12px;
+  --padding-start: 24px;
+  --padding-end: 24px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modern-select-btn:hover {
+  --box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}

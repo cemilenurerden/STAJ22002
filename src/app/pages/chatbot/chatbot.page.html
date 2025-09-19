@@ -1,0 +1,194 @@
+<ion-header>
+  <ion-toolbar style="--background: #265994;">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back" style="color: white;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: white;">Fly Bot Doktor</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="testN8nConnection()">
+        <ion-icon name="pulse" style="color: white;"></ion-icon>
+      </ion-button>
+      <ion-button (click)="clearChat()">
+        <ion-icon name="refresh" style="color: white;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="chatbot-content" #chatContainer>
+  <!-- Dynamic Chat Container -->
+  <div class="chat-container">
+    
+    <!-- Dynamic Messages -->
+    <div *ngFor="let message of messages; trackBy: trackByMessageId" class="message-row" 
+         [ngClass]="{'bot-message': message.isBot, 'user-message': !message.isBot}">
+      
+      <!-- Avatar Container -->
+      <div class="avatar-container" *ngIf="message.isBot">
+        <img src="assets/icon/akgun-robot.png" alt="Fly Bot Doktor" class="bot-avatar">
+      </div>
+      
+      <!-- Message Bubble -->
+      <div class="message-bubble" 
+           [ngClass]="{
+             'bot-bubble': message.isBot, 
+             'user-bubble': !message.isBot,
+             'error-bubble': message.type === 'error',
+             'typing-bubble': message.id === 'typing'
+           }">
+        
+        <div class="message-content">
+          <!-- Regular text message / form -->
+            <!-- Percentile Form inside bubble -->
+            <div *ngIf="$any(message).formType === 'percentile'; else plainText" class="percentile-form">
+              <ion-grid class="no-p">
+                <ion-row>
+                  <ion-col size="6">
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Boy (cm)</ion-label>
+                      <ion-input type="number" [(ngModel)]="percentileForm.heightCm" placeholder="Örn: 80"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col size="6">
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Kilo (kg)</ion-label>
+                      <ion-input type="number" [(ngModel)]="percentileForm.weightKg" placeholder="Örn: 7.5"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col size="6">
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Baş Çevresi (cm)</ion-label>
+                      <ion-input type="number" [(ngModel)]="percentileForm.headCm" placeholder="Örn: 47.5"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col size="6">
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Yaş (Ay)</ion-label>
+                      <ion-input type="number" [(ngModel)]="percentileForm.ageMonths" placeholder="Örn: 18"></ion-input>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col size="12">
+                    <ion-item lines="none">
+                      <ion-label position="stacked">Cinsiyet</ion-label>
+                      <ion-select [(ngModel)]="percentileForm.sex">
+                        <ion-select-option value="Kız">Kız</ion-select-option>
+                        <ion-select-option value="Erkek">Erkek</ion-select-option>
+                      </ion-select>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+                <ion-row>
+                  <ion-col size="12" class="t-right">
+                    <ion-button size="small" (click)="submitPercentileForm()">
+                      Hesapla
+                    </ion-button>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            </div>
+            <ng-template #plainText>
+              <div *ngIf="message.type === 'text' && message.id !== 'typing' && !$any(message).formType" [innerHTML]="message.content"></div>
+
+              <!-- FAQ selectable list -->
+              <div *ngIf="$any(message).formType === 'faqList'">
+                <p class="options-text">{{ message.content }}</p>
+                <ion-list lines="none">
+                  <ion-item button *ngFor="let faq of $any(message).faqItems" (click)="selectFaq(faq.question)">
+                    <ion-label>{{ faq.question }}</ion-label>
+                    <ion-badge *ngIf="faq.count !== undefined" color="medium">{{ faq.count }}</ion-badge>
+                  </ion-item>
+                </ion-list>
+              </div>
+
+              <!-- FAQ buttons block -->
+              <div *ngIf="$any(message).formType === 'faqButtons'">
+                <p class="options-text">{{ message.content }}</p>
+                <div class="quick-options">
+                  <ion-button
+                    *ngFor="let q of $any(message).questions"
+                    expand="block"
+                    fill="outline"
+                    color="primary"
+                    class="option-btn"
+                    (click)="selectFaq(q)">
+                    <ion-icon name="help-circle" slot="start"></ion-icon>
+                    {{ q }}
+                  </ion-button>
+                </div>
+              </div>
+            </ng-template>
+          
+          <!-- Typing indicator -->
+          <div *ngIf="message.id === 'typing'" class="typing-indicator">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          
+          <!-- Options message -->
+          <div *ngIf="message.type === 'options'">
+            <p class="options-text">{{ message.content }}</p>
+            <div class="quick-options">
+              <ion-button expand="block" fill="outline" color="primary" class="option-btn"
+                          (click)="selectQuickOption('PERSENTİL HESAPLAMA')">
+                <ion-icon name="calculator" slot="start"></ion-icon>
+                PERSENTİL HESAPLAMA
+              </ion-button>
+
+              <ion-button expand="block" fill="outline" color="primary" class="option-btn"
+                          (click)="selectQuickOption('KRİTİK HASTALAR')">
+                <ion-icon name="medical" slot="start"></ion-icon>
+                KRİTİK HASTALAR
+              </ion-button>
+
+              <ion-button expand="block" fill="outline" color="primary" class="option-btn"
+                          (click)="selectQuickOption('SIK SORULAN SORULAR')">
+                <ion-icon name="help-circle" slot="start"></ion-icon>
+                SIK SORULAN SORULAR
+              </ion-button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="message-time" *ngIf="message.id !== 'typing'">
+          {{ formatMessageTime(message.timestamp) }}
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</ion-content>
+
+<!-- Chat Input Footer -->
+<ion-footer class="ion-no-border">
+  <ion-toolbar class="chat-input-toolbar">
+    <div class="chat-input-container">
+      <ion-item lines="none" class="input-item">
+        <ion-input
+          #messageInput
+          [(ngModel)]="currentMessage"
+          (keypress)="onKeyPress($event)"
+          placeholder="Mesajınızı yazın..."
+          fill="outline"
+          class="chat-input"
+          [disabled]="isLoading">
+        </ion-input>
+        <ion-button 
+          slot="end" 
+          fill="clear" 
+          color="primary" 
+          class="send-button"
+          (click)="sendMessage()"
+          [disabled]="isLoading || !currentMessage.trim()">
+          <ion-icon [name]="isLoading ? 'hourglass' : 'send'"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </div>
+  </ion-toolbar>
+</ion-footer>

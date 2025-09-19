@@ -1,0 +1,165 @@
+<ion-header >
+  <ion-toolbar class="home-header" style="--background: var(--ion-color-primary);">
+    <ion-buttons slot="start">
+      <ion-button (click)="openMenu()">
+        <ion-icon slot="icon-only" name="menu" style="color:white;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: white; font-size: 24px; font-weight: bold;">{{ languageService.getText('patient') + ' ' + languageService.getText('management') }}</ion-title>
+  </ion-toolbar>
+  <div style="background: var(--ion-color-primary); padding: 8px 16px 0 16px;">
+    <div style="color: #fff; font-size: 14px; opacity: .95; font-weight: 600; text-align: center;">
+      Hoş geldiniz, {{ getCompactUserName() }}
+    </div>
+  </div>
+  <div class="search-bar-container" style="background: var(--ion-color-primary); padding: 0 16px 40px 16px;">
+    <ion-searchbar 
+       placeholder="{{ languageService.getText('searchPatients') }}" 
+       [(ngModel)]="searchTerm"
+       (ionInput)="onSearchInput($event)"
+       style="--background: white; --border-radius: 15px; --box-shadow: none; margin: 0;">
+    </ion-searchbar>
+  </div>
+</ion-header>
+
+
+
+<ion-content [fullscreen]="true" style="--padding-bottom: 80px;">
+  <!-- Statistics Section -->
+  <div class="stats-section" style="background: var(--ion-card-background); margin: 16px; border-radius: 15px; padding: 20px; box-shadow: 0 2px 8px var(--ion-shadow-color);">
+    <div style="display: flex; justify-content: space-around; text-align: center;">
+      <div>
+        <div style="font-size: 24px; font-weight: bold; color: var(--ion-color-primary); margin-bottom: 5px;">24</div>
+        <div style="font-size: 12px; color: var(--ion-text-color-secondary);">{{ languageService.getText('totalPatients') }}</div>
+      </div>
+      <div>
+        <div style="font-size: 24px; font-weight: bold; color: #dc2626; margin-bottom: 5px;">3</div>
+        <div style="font-size: 12px; color: var(--ion-text-color-secondary);">{{ languageService.getText('criticalPatients') }}</div>
+      </div>
+      <div>
+          <div style="font-size: 24px; font-weight: bold; color: #059669; margin-bottom: 5px;">18</div>
+          <div style="font-size: 12px; color: var(--ion-text-color-secondary);">{{ languageService.getText('activePatients') }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-container" style="display: flex; flex-direction: column; align-items: center; padding: 20px; padding-bottom: 40px;">
+    <!-- İlk satır - 2 buton -->
+    <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 15px; width: 100%; max-width: 400px;">
+             <div class="home-card" data-keywords="gebe takip, pregnancy follow up, gebelik takibi" style="flex: 1; max-width: 150px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: pointer;" (click)="goToPregnancyFollowUp()">
+         <ion-icon name="heart" style="font-size: 32px; color: white; margin-bottom: 10px;"></ion-icon>
+         <div style="color: white; font-size: 14px; font-weight: 600; margin-bottom: 5px;">Gebe Takip</div>
+         <div style="color: rgba(255,255,255,0.8); font-size: 11px;">Gebelik takip sistemi</div>
+       </div>
+      
+      <div class="home-card" data-keywords="hastalarım, my patients, hasta listesi, patients list" style="flex: 1; max-width: 150px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: pointer;" (click)="goToPatientsList()">
+        <ion-icon name="people" style="font-size: 32px; color: white; margin-bottom: 10px;"></ion-icon>
+        <div style="color: white; font-size: 14px; font-weight: 600; margin-bottom: 5px;">{{ languageService.getText('percentileTracking') }}</div>
+        <div style="color: rgba(255,255,255,0.8); font-size: 11px;">{{ languageService.getText('viewAllPatients') }}</div>
+      </div>
+    </div>
+    
+    
+     <div style="display: flex; justify-content: center; gap: 15px; width: 100%; max-width: 400px;">
+      <!-- <div class="home-card" data-keywords="kritik hastalar, critical patients, acil hastalar, emergency patients" style="flex: 1; max-width: 150px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: pointer;" (click)="goToCriticalPatients()">
+        <ion-icon name="warning" style="font-size: 32px; color: white; margin-bottom: 10px;"></ion-icon>
+        <div style="color: white; font-size: 14px; font-weight: 600; margin-bottom: 5px;">{{ languageService.getText('criticalPatients') }}</div>
+        <div style="color: rgba(255,255,255,0.8); font-size: 11px;">{{ languageService.getText('trackEmergencies') }}</div>
+      </div> 
+       -->
+                   <div class="home-card" data-keywords="analiz, analysis, hasta analizi, patient analysis" style="flex: 1; max-width: 150px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: pointer;" (click)="goToNotes()">
+        <ion-icon name="document-text" style="font-size: 32px; color: white; margin-bottom: 10px;"></ion-icon>
+        <div style="color: white; font-size: 14px; font-weight: 600; margin-bottom: 5px;">{{ languageService.getText('notes') }}</div>
+        <div style="color: rgba(255,255,255,0.8); font-size: 11px;">{{ languageService.getText('notesDescription') }}</div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+
+
+
+<!-- Custom Fullscreen Overlay -->
+<div *ngIf="isMenuOpen" class="menu-overlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--ion-background-color); z-index: 9999; overflow-y: auto;">
+  
+  <!-- Header with close button and title -->
+  <div style="background: var(--ion-color-primary); padding: 10px 15px 8px 15px;">
+    <!-- Top row: Menu title and close button -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 300; color: white;">Menü</h2>
+      <ion-button fill="clear" (click)="closeMenu()" style="color: white;">
+        <ion-icon name="close-outline" style="font-size: 26px; color: white;"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <!-- Profile section -->
+    <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 10px;">
+      <!-- Avatar -->
+      <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <ion-icon name="person" style="color: #2b4a91; font-size: 26px;"></ion-icon>
+      </div>
+      
+      <!-- User info -->
+      <div style="color: white;">
+        <div style="font-size: 16px; font-weight: 500; margin-bottom: 2px;">{{ getUserDisplayName() }}</div>
+        <div style="font-size: 13px; opacity: 0.9;">{{ getUserProfession() }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Items -->
+  <div style="padding: 20px 0;">
+    
+    <!-- Ayarlar -->
+    <div style="background: var(--ion-card-background); backdrop-filter: blur(10px); margin: 0 16px 8px 16px; border-radius: 12px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; box-shadow: 0 4px 15px var(--ion-shadow-color);" (click)="goToSettings()">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <ion-icon name="settings-outline" style="color: #460d97; font-size: 24px;"></ion-icon>
+        <span style="font-size: 16px; font-weight: 500; color: var(--ion-text-color);">{{languageService.getText('settings')}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" style="color: var(--ion-text-color-secondary); font-size: 20px;"></ion-icon>
+    </div>
+
+    
+
+    <!-- Hakkında -->
+    <div style="background: var(--ion-card-background); backdrop-filter: blur(10px); margin: 0 16px 8px 16px; border-radius: 12px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; box-shadow: 0 4px 15px var(--ion-shadow-color);" (click)="goToAbout()">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <ion-icon name="information-circle-outline" style="color: #6a4c93; font-size: 24px;"></ion-icon>
+        <span style="font-size: 16px; font-weight: 500; color: var(--ion-text-color);">{{languageService.getText('privacyAndKvkk')}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" style="color: var(--ion-text-color-secondary); font-size: 20px;"></ion-icon>
+    </div>
+
+    
+
+    <!-- Raporlar -->
+    <div style="background: var(--ion-card-background); backdrop-filter: blur(10px); margin: 0 16px 8px 16px; border-radius: 12px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; box-shadow: 0 4px 15px var(--ion-shadow-color);" (click)="goToUsageGuide()">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <ion-icon name="document-text-outline" style="color: #6a4c93; font-size: 24px;"></ion-icon>
+        <span style="font-size: 16px; font-weight: 500; color: var(--ion-text-color);">{{languageService.getText('usageGuide')}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" style="color: var(--ion-text-color-secondary); font-size: 20px;"></ion-icon>
+    </div>
+
+    <!-- İletişim -->
+    <div style="background: var(--ion-card-background); backdrop-filter: blur(10px); margin: 0 16px 8px 16px; border-radius: 12px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; box-shadow: 0 4px 15px var(--ion-shadow-color);" (click)="closeMenu()">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <ion-icon name="mail-outline" style="color: #6a4c93; font-size: 24px;"></ion-icon>
+        <span style="font-size: 16px; font-weight: 500; color: var(--ion-text-color);" (click)="goToContact()">{{languageService.getText('contact')}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" style="color: var(--ion-text-color-secondary); font-size: 20px;"></ion-icon>
+    </div>
+
+    <!-- Çıkış Yap -->
+    <div style="background: var(--ion-card-background); backdrop-filter: blur(10px); margin: 0 16px 8px 16px; border-radius: 12px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; box-shadow: 0 4px 15px var(--ion-shadow-color);" (click)="confirmLogout()">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <ion-icon name="log-out-outline" style="color: #dc2626; font-size: 24px;"></ion-icon>
+        <span style="font-size: 16px; font-weight: 600; color: #dc2626;">{{languageService.getText('logout')}}</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" style="color: #ccc; font-size: 20px;"></ion-icon>
+    </div>
+
+  </div>
+
+</div>
+

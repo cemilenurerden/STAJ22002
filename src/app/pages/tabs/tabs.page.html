@@ -1,0 +1,27 @@
+<ion-content [fullscreen]="true" class="tabs-content">
+  <ion-router-outlet></ion-router-outlet>
+</ion-content>
+
+
+<!-- Modern Custom Tab Bar -->
+<div class="modern-tab-bar" style="width: 95%; max-width: 600px; margin: 0 auto; height: 60px; position: relative;" [class.hidden-by-menu]="true">
+  <!-- Home Tab -->
+  <div class="tab-item" 
+       [class.active]="activeTab === 'home'"
+       (click)="setActiveTab('home')"
+       style="flex: 1;">
+    <ion-icon name="home-outline"></ion-icon>
+    <span>{{ languageService.getText('home') }}</span>
+  </div>
+
+
+
+  <!-- Reports Tab -->
+  <div class="tab-item" 
+       [class.active]="activeTab === 'reports'"
+       (click)="setActiveTab('reports')"
+       style="flex: 1;">
+    <ion-icon name="bar-chart-outline"></ion-icon>
+    <span>{{ languageService.getText('reports') }}</span>
+  </div>
+</div>

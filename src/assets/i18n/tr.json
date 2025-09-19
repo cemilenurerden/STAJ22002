@@ -1,0 +1,10 @@
+{
+  "SUCCESS": "Başarılı",
+  "INFO": "Bilgi",
+  "ERROR": "Hata",
+  "WELCOME": "Hoş Geldiniz",
+  "LOGIN": "Giriş Yap",
+  "USERNAME": "Kullanıcı Adı",
+  "PASSWORD": "Şifre",
+  "REMEMBER_ME": "Beni Hatırla"
+}

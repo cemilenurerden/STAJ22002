@@ -1,0 +1,13 @@
+{
+	"name": "MediPercentAi",
+	"type": "angular",
+	"integrations": {
+		"capacitor": {}
+	},
+	"proxies": [
+		{
+			"path": "/api",
+			"proxyUrl": "http://10.6.40.147:5671"
+		}
+	]
+}

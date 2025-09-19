@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar style="--background: var(--ion-color-primary);">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" style="--color: white;">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: white;">{{ languageService.getText('contact') }}</ion-title>
+  </ion-toolbar>
+  
+</ion-header>
+
+<ion-content class="contact-content ion-padding">
+  <ion-list class="contact-list">
+    <ion-item lines="none">
+      <ion-label>
+        <h2>{{ languageService.getText('contactNoteTitle') }}</h2>
+        <p>{{ languageService.getText('contactNoteText1') }}</p>
+        <p>{{ languageService.getText('contactNoteText2') }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item button detail="false" href="mailto:cemileerden06@gmail.com">
+      <ion-icon name="mail-outline" slot="start"></ion-icon>
+      <ion-label>{{ languageService.getText('contactEmail') }}</ion-label>
+    </ion-item>
+
+    <ion-item button detail="false" href="tel:+905519541827">
+      <ion-icon name="call-outline" slot="start"></ion-icon>
+      <ion-label>{{ languageService.getText('contactPhone') }}</ion-label>
+    </ion-item>
+
+    <ion-item button detail="false" href="https://wa.me/905519541827?text=Merhaba">
+      <ion-icon name="logo-whatsapp" slot="start"></ion-icon>
+      <ion-label>{{ languageService.getText('contactWhatsApp') }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div class="feedback-card">
+    <h3>{{ languageService.getText('feedbackTitle') }}</h3>
+    <p class="hint">{{ languageService.getText('feedbackHint') }}</p>
+    <ion-textarea
+      [(ngModel)]="feedbackMessage"
+      rows="6"
+      placeholder="{{ languageService.getText('enterMessagePlaceholder') }}"
+    ></ion-textarea>
+    <ion-button expand="block" color="primary" (click)="sendFeedback()">
+      {{ languageService.getText('sendFeedback') }}
+    </ion-button>
+    
+    <!-- Debug Button -->
+    <ion-button expand="block" color="secondary" fill="outline" (click)="showAllFeedbackInConsole()" style="margin-top: 12px;">
+      🔍 Console'da Tüm Geri Bildirimleri Göster
+    </ion-button>
+  </div>
+</ion-content>
+
+

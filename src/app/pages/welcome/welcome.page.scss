@@ -1,0 +1,1139 @@
+// Global popover theme override
+:root {
+  --ion-popover-background: #ffffff !important;
+  --ion-background-color: #ffffff !important;
+}
+
+// Remove all focus outlines and borders
+*:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+ion-input:focus,
+ion-select:focus,
+.custom-input:focus,
+.custom-select:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  --outline: none !important;
+  --box-shadow: none !important;
+}
+
+// Aria-hidden uyarılarını düzeltme
+ion-router-outlet[aria-hidden="true"] button,
+ion-router-outlet[aria-hidden="true"] ion-button,
+.ion-page-hidden button,
+.ion-page-hidden ion-button {
+  pointer-events: none !important;
+  tabindex: -1 !important;
+}
+
+// Popover zorla beyaz yapma
+.popover-content {
+  background: #ffffff !important;
+}
+
+.select-popover .popover-content {
+  background: #ffffff !important;
+}
+
+// Tüm popover elementlerini zorla beyaz yapma
+ion-popover,
+ion-popover .popover-wrapper,
+ion-popover .popover-content,
+ion-popover .select-interface-popover,
+ion-popover ion-list,
+ion-popover ion-content,
+ion-popover ion-item,
+ion-popover ion-label,
+.hospital-popover,
+.hospital-popover .popover-content {
+  background: #ffffff !important;
+  --background: #ffffff !important;
+  --ion-background-color: #ffffff !important;
+  --color: #000000 !important;
+  color: #000000 !important;
+}
+
+// Çok agresif beyaz popover stilleri
+.white-popover,
+.white-popover .popover-content,
+.white-popover .popover-wrapper,
+.white-popover ion-backdrop,
+.white-popover ion-list,
+.white-popover ion-content,
+.white-popover ion-item,
+.white-popover ion-label,
+.white-popover .select-interface-popover {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  --background-color: #ffffff !important;
+  --background: #ffffff !important;
+  --ion-background-color: #ffffff !important;
+  --ion-color-base: #ffffff !important;
+  --color: #000000 !important;
+  color: #000000 !important;
+}
+
+.force-white-bg * {
+  background: #ffffff !important;
+  --background: #ffffff !important;
+}
+
+ion-content.no-header {
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --offset-top: 0;
+  --overflow: hidden;
+  --min-height: 100vh;
+  height: 100vh;
+}
+
+.intro-container {
+  height: 100vh;
+  min-height: 100vh;
+  position: relative;
+  background: transparent;
+  overflow: hidden;
+}
+
+.slides-wrapper {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.slides-container {
+  display: flex;
+  height: 100%;
+  width: 300%; /* 3 slides x 100% */
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.welcome-title {
+  color: #aab0bd;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  margin-top: 10px;
+  margin-bottom: 50px;
+}
+
+.slide {
+  width: 33.333%; /* 100% / 3 slides */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-content {
+  text-align: center;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 50%, #e8f4f8 100%);
+  padding: 150px 40px 120px 40px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  z-index: 5;
+}
+
+.slide-content h1 {
+  color: #2b4a91;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  margin-top: 0px;
+  margin-bottom: 50px;
+}
+
+.slide-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 160, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(45, 108, 223, 0.1) 0%, transparent 50%);
+  z-index: -1;
+}
+
+// Signup Page Specific Styles
+.signup-content {
+  background: #4B7FFB;
+  padding: 0;
+  justify-content: flex-start;
+}
+
+.signup-header {
+  display: flex;
+  align-items: center;
+  padding: 60px 20px 20px 20px;
+  width: 100%;
+  position: relative;
+}
+
+.back-button {
+  --color: #4B7FFB;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  position: absolute;
+  left: 20px;
+}
+
+.signup-title {
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.signup-card {
+  background: white;
+  border-radius: 25px 25px 0 0;
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  margin: 30px 0 0 0;
+  padding: 30px 20px 25px 20px;
+  box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 2;
+  border: 3px solid #4B7FFB;
+  border-bottom: none;
+}
+
+.signup-form-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.signup-form-header h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 6px 0;
+}
+
+.signup-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: #666;
+  margin: 0;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 10px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.input-group:hover {
+  border-color: #4B7FFB;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(75, 127, 251, 0.1);
+}
+
+.input-group:focus-within {
+  border-color: #4B7FFB;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(75, 127, 251, 0.15);
+  transform: translateY(-1px);
+}
+
+.input-icon {
+  position: absolute;
+  right: 15px;
+  z-index: 10;
+  color: #666;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.input-group:focus-within .input-icon {
+  color: #666;
+}
+
+.input-label {
+  position: absolute;
+  left: 120px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.custom-input {
+  --padding-start: 10px;
+  --padding-end: 15px;
+  --padding-top: 15px;
+  --padding-bottom: 15px;
+  --border-radius: 0;
+  --border-color: transparent;
+  --background: transparent;
+  --color: #333;
+  --outline: none;
+  --box-shadow: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  z-index: 10;
+  color: #666;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.input-group:focus-within .password-toggle {
+  color: #666;
+}
+
+
+
+
+
+// Profession Selection Styles
+.profession-group {
+  margin: 0;
+}
+
+.profession-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.profession-buttons {
+  display: flex;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.profession-btn {
+  flex: 1;
+  --border-radius: 0;
+  --border-color: transparent;
+  --color: #666;
+  --background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  height: 48px;
+  margin: 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.profession-btn:first-child::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 24px;
+  background: #e9ecef;
+  transition: background 0.3s ease;
+}
+
+.profession-btn.active {
+  --color: #ffffff;
+  --background: #2b4a91;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.profession-btn.active::after {
+  background: #2b4a91;
+}
+
+.profession-btn:not(.active):hover {
+  --color: #2d6cdf;
+  --background: rgba(45, 108, 223, 0.1);
+}
+
+// Second Slide Vector Background Styles
+.second-slide-vector {
+  position: absolute;
+  bottom: 0;
+  left: 228.5px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.second-slide-vector-image {
+  width: 250px;
+  height: 67px;
+  max-width: none;
+  opacity: 1.0;
+  display: block;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+// Second Slide Illustration Styles
+.second-slide-illustration {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.second-slide-image {
+  width: auto;
+  height: 280px;
+  max-width: none;
+  opacity: 1.0;
+  transition: opacity 0.3s ease;
+  display: block;
+}
+
+.second-slide-image:hover {
+  opacity: 1;
+}
+
+// Third Slide - Doctor Choice Styles
+.slide-three {
+  position: relative;
+  overflow: hidden;
+}
+
+.doctor-choice-content {
+  position: relative;
+  z-index: 2;
+  padding: 60px 30px 30px 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.doctor-choice-header {
+  margin-bottom: auto;
+}
+
+.doctor-choice-header h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.doctor-choice-header p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  color: #7f8c8d;
+  line-height: 1.5;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.debut-button {
+  --background: #e74c3c;
+  --background-hover: #c0392b;
+  --color: white;
+  --border-radius: 25px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  height: 50px;
+  margin-top: 40px;
+  text-transform: none;
+}
+
+.doctor-background-illustration {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 60%;
+  overflow: hidden;
+}
+
+.doctor-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.terms-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: #666;
+  text-align: center;
+  margin: 10px 0;
+  line-height: 1.4;
+}
+
+.terms-link {
+  color: #2d6cdf;
+  font-weight: 500;
+}
+
+.signup-button {
+  --background: linear-gradient(135deg, #2d6cdf, #4285f4);
+  --color: white;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 15px rgba(45, 108, 223, 0.3);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  height: 50px;
+  margin: 10px 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e1e5e9;
+}
+
+.divider-text {
+  padding: 0 15px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: #999;
+  font-weight: 500;
+}
+
+.social-button {
+  --border-radius: 12px;
+  --border-color: #e1e5e9;
+  --color: #333;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  height: 50px;
+  margin: 5px 0;
+}
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+}
+
+.facebook-icon {
+  color: #1877f2;
+  font-size: 1.3rem;
+}
+
+.login-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+  margin: 20px 0 0 0;
+}
+
+.login-link {
+  color: #2d6cdf;
+  font-weight: 600;
+}
+
+
+
+h1 {
+  margin-bottom: 40px;
+  margin-top: -20px;
+  font-size: 2.8rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: -0.5px;
+  color: #2d6cdf;
+  text-align: center;
+  position: relative;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: #2d6cdf;
+  border-radius: 2px;
+}
+
+
+
+p {
+  color: #5a6c7d;
+  margin-bottom: 30px;
+  line-height: 1.7;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+// Info Card Styling - Clean Design
+.info-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 16px 24px 24px 24px;
+  margin: -20px 0 20px 0;
+  border: 1px solid rgba(45, 108, 223, 0.2);
+  box-shadow: 0 10px 30px rgba(45, 108, 223, 0.1);
+  font-family: 'Poppins', sans-serif;
+}
+
+
+
+
+
+
+
+.info-content {
+  text-align: left;
+}
+
+.info-text {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #2b4a91;
+  margin-bottom: 8px;
+  margin-top: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+
+
+
+
+.start-button {
+  margin-top: 30px;
+  --border-radius: 16px;
+  --box-shadow: 0 8px 24px rgba(45, 108, 223, 0.3);
+  --background: linear-gradient(135deg, #2d6cdf 0%, #1a5cd8 100%);
+  --background-hover: linear-gradient(135deg, #1a5cd8 0%, #0f4ab8 100%);
+  --color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  height: 54px;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  transition: all 0.3s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+  --box-shadow: 0 12px 32px rgba(45, 108, 223, 0.4);
+}
+
+// Pagination dots styling
+.pagination-dots {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 5;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: none;
+}
+
+
+
+.dot:hover {
+  transform: scale(1.3);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.dot.active {
+  background: #ffffff;
+  transform: scale(1.8);
+  box-shadow: 
+    0 0 25px rgba(255, 255, 255, 0.8),
+    0 4px 15px rgba(45, 108, 223, 0.3);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.dot.active::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 108, 223, 0.3) 0%, transparent 70%);
+  animation: ripple 2s infinite;
+}
+
+.dot.active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(45, 108, 223, 0.8);
+  animation: innerPulse 1.5s ease-in-out infinite alternate;
+}
+
+
+
+@keyframes glow {
+  from {
+    box-shadow: 
+      0 0 25px rgba(255, 255, 255, 0.8),
+      0 4px 15px rgba(45, 108, 223, 0.3);
+  }
+  to {
+    box-shadow: 
+      0 0 35px rgba(255, 255, 255, 1),
+      0 6px 25px rgba(45, 108, 223, 0.5);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes innerPulse {
+  from {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+}
+
+// Next button styling
+.next-button-container {
+  position: absolute;
+  bottom: 15px;
+  right: 10px;
+  z-index: 5;
+}
+
+/* Login kartı düzeni */
+.signup-content .signup-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* içeriği yatayda ortala */
+}
+
+.signup-content .signup-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* inputlar arası boşluk */
+}
+
+.signup-content .input-group {
+  width: 100%;
+}
+
+/* GİRİŞ YAP butonu (şifre alanının hemen altına eklenecek) */
+.signup-content .login-btn {
+  display: block;
+  width: 60%;
+  background-color: #7da0e1;
+  color: #ffffff;
+  max-width: 320px;     /* çok geniş olmasın */
+  margin: 12px auto 0;  /* ortala + üst boşluk */
+  border-radius: 50px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --box-shadow: 0 6px 16px rgba(0,0,0,.08);
+}
+
+/* İsteğe bağlı: küçük ekranlarda biraz daha dar */
+@media (max-width: 360px) {
+  .signup-content .login-btn {
+    max-width: 280px;
+  }
+}
+
+
+.next-button {
+  --color: #ffffff;
+  --background: #2b4a91;
+  --border-radius: 40px;
+  --box-shadow: 0 4px 16px rgba(43, 74, 145, 0.2);
+  font-weight: 600;
+  font-size: 0.9rem;
+  height: 36px;
+  padding: 0 12px 0 20px;
+  border: none;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  min-width: auto;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.next-button:hover {
+  --background: #1e3470;
+  --box-shadow: 0 6px 20px rgba(43, 74, 145, 0.3);
+  transform: translateY(-1px);
+}
+
+.next-button ion-icon {
+  margin-left: 6px;
+  font-size: 0.9rem;
+}
+
+// First Slide Background Image Styles
+.first-slide-background {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.first-slide-bg-image {
+  width: 100%;
+  height: 150px;
+  max-width: none;
+  opacity: 1.0;
+  display: block;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+// Third Slide D Image Styles
+.third-slide-d-image {
+  position: absolute;
+  top: 0;
+  left: 150;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.third-slide-d-img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: 1.0;
+  display: block;
+  object-fit: cover;
+  object-position: right center;
+}
+
+// Welcome Message Styles
+.welcome-message-container {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 70%;
+  max-width: 250px;
+}
+
+// Hadi Başlayalım Button Container - Sağ Alt Köşe
+.start-now-button-container {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  left: 200px;
+  z-index: 10;
+}
+
+.start-now-button {
+  --background: #ffffff;
+  --color: #2b4a91;
+  --border-radius: 15px;
+  --box-shadow: 0 4px 16px rgba(236, 231, 231, 0.2);
+  --border: 2px solid #2b4a91;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  height: 45px;
+  padding: 0 20px;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.start-now-button:hover {
+  --background: #2b4a91;
+  --color: #ffffff;
+  --box-shadow: 0 6px 20px rgba(43, 74, 145, 0.3);
+  transform: translateY(-2px);
+}
+
+.welcome-message-box {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  padding: 15px 10px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.welcome-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #2b4a91;
+  text-align: center;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Hastane seçimi artık input-group kullanıyor */
+
+/* item-native::after artık gerekli değil */
+
+/* Hastane input group için özel stil */
+.hospital-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.hospital-input-group:hover {
+  border-color: #4B7FFB;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(75, 127, 251, 0.1);
+}
+
+.hospital-input-group:focus-within {
+  border-color: #4B7FFB;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(75, 127, 251, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Hastane select için özel stil */
+.hospital-input-group .custom-select {
+  width: 100%;
+  background: transparent !important;
+  border: none;
+  --placeholder-color: #666666 !important;
+  --color: #333333 !important;
+  --padding-start: 15px;
+  --padding-end: 15px;
+  --background: transparent !important;
+  --border-style: none;
+  --border-width: 0;
+  --border-color: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  height: 48px;
+}
+
+/* ion-item-inner artık gerekli değil */
+
+/* Genel select stilleri - artık hastane için özel olanı kullanıyoruz */
+
+/* Select text rengi için özel stil - hastane için */
+.hospital-input-group .custom-select div.select-text {
+  color: #333333 !important;
+  --color: #333333 !important;
+}
+
+/* Tekrarlanan CSS kaldırıldı */
+
+// Genel popover stil
+ion-popover.select-popover {
+  --background: #ffffff !important;
+  --border-radius: 10px;
+  --box-shadow: 0 4px 16px rgba(255, 252, 252, 0.15);
+  --width: 280px;
+  --max-height: 250px;
+  --overflow: auto;
+  border: 1px solid #e0e0e0;
+  background: #ffffff !important;
+}
+
+// Popover içindeki öğelerin renkleri
+ion-popover ion-item,
+ion-popover ion-label,
+ion-popover .select-option,
+ion-popover .alert-button,
+.select-interface-option {
+  --color: #000000 !important;
+  color: #000000 !important;
+  --background: #ffffff !important;
+  background: #ffffff !important;
+}
+
+ion-popover ion-item:hover,
+ion-popover .select-option:hover {
+  --background: #f5f5f5 !important;
+  background: #f5f5f5 !important;
+}
+
+
+
+/* Tüm action sheet'lerde mavi rengi engelle */
+ion-action-sheet {
+  --background: #ffffff !important;
+  --color: #333 !important;
+}
+
+ion-action-sheet .action-sheet-container,
+ion-action-sheet .action-sheet-group,
+ion-action-sheet .action-sheet-wrapper {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+}
+
+
+
+/* Hastane seçimi için özel action sheet override - artık input-group kullanıyor */
+.hospital-input-group + ion-action-sheet,
+.hospital-input-group ~ ion-action-sheet {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+}
+
+/* Remember me checkbox specific styling (scoped) */
+.remember-row .remember-checkbox {
+  --size: 14px;
+  --border-radius: 2px;
+}
+
+.remember-row .remember-checkbox::part(container) {
+  border: 2px solid #000000;
+  border-radius: 2px;
+}
+
+/* Unchecked: white fill, no tick */
+.remember-row .remember-checkbox[aria-checked="false"]::part(container) {
+  background-color: #ffffff;
+}
+.remember-row .remember-checkbox[aria-checked="false"]::part(mark) {
+  color: transparent;
+}
+
+/* Checked: navy fill, white tick */
+.remember-row .remember-checkbox[aria-checked="true"]::part(container) {
+  background-color: #2b4a91; /* lacivert */
+}
+.remember-row .remember-checkbox[aria-checked="true"]::part(mark) {
+  color: #ffffff;
+}
+
+.remember-row .forgot-link {
+  font-size: 14px;
+  color: #2d6cdf;
+  text-decoration: none;
+}
+
+.remember-row .forgot-link:hover,
+.remember-row .forgot-link:focus,
+.remember-row .forgot-link:active {
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.remember-row > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.remember-row span,
+.remember-row .forgot-link {
+  line-height: 1;
+  align-self: center;
+}
+
+.remember-row ion-checkbox {
+  vertical-align: middle;
+}

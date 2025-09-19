@@ -1,0 +1,69 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-icon name="arrow-back-outline" (click)="goBack()"></ion-icon>
+    </ion-buttons>
+    <ion-title>Persentil Grafikleri</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content >
+  <div >
+    <ion-card style="overflow-y: auto; overflow-x: auto;">
+      <ion-card-header> Persentil Ölçümleri</ion-card-header>
+      <ion-card-content>
+        <div>
+          <canvas width="500" height="400" #barCanvas></canvas>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+ 
+    <div class="info-box">
+      <h4>
+        <ion-icon name="information-circle-outline"></ion-icon>
+        Grafik Açıklaması
+      </h4>
+      <div class="info-content">
+        <p>
+          <strong>WHO Standartları:</strong> Dünya Sağlık Örgütü tarafından
+          belirlenen standart persentil eğrileri.
+        </p>
+        <p>
+          <strong>Alt Sınır (0. Persentil):</strong> Çok düşük gelişim (kırmızı
+          kesikli çizgi)
+        </p>
+        <p>
+          <strong>Çok Düşük (3. Persentil):</strong> Çok düşük gelişim (turuncu
+          çizgi)
+        </p>
+        <p>
+          <strong>Düşük (10. Persentil):</strong> Düşük gelişim (sarı çizgi)
+        </p>
+        <p>
+          <strong>Düşük-Orta (25. Persentil):</strong> Düşük-orta gelişim (açık
+          sarı çizgi)
+        </p>
+        <p>
+          <strong>Normal (50. Persentil):</strong> Ortalama gelişim (yeşil
+          çizgi)
+        </p>
+        <p>
+          <strong>Yüksek-Orta (75. Persentil):</strong> Yüksek-orta gelişim
+          (mavi çizgi)
+        </p>
+        <p>
+          <strong>Yüksek (90. Persentil):</strong> Yüksek gelişim (mor çizgi)
+        </p>
+        <p>
+          <strong>Üst Sınır (97. Persentil):</strong> Çok yüksek gelişim (koyu
+          mor kesikli çizgi)
+        </p>
+        <p>
+          <strong>Bebeğiniz:</strong> Gerçek ölçümlerinizin persentil değerleri
+          (kalın renkli çizgi ve büyük noktalar)
+        </p>
+      </div>
+    </div>
+  </div>
+</ion-content>

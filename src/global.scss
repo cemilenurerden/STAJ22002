@@ -1,0 +1,204 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Theme CSS Variables */
+:root {
+  --ion-color-primary: #2b4a91;
+  --ion-color-secondary: #4a90e2;
+  --ion-background-color: linear-gradient(to bottom, #2b4a91, #4a90e2, white);
+  --ion-text-color: #333;
+  --ion-text-color-secondary: #666;
+  --ion-border-color: #f0f0f0;
+  --ion-shadow-color: rgba(0,0,0,0.1);
+  --ion-card-background: rgba(255, 255, 255, 0.95);
+  --ion-header-background: rgba(43, 74, 145, 0.9);
+  
+  /* Action Sheet Override Variables */
+  --ion-action-sheet-background: #ffffff;
+  --ion-action-sheet-color: #333333;
+  --ion-action-sheet-button-background: #ffffff;
+  --ion-action-sheet-button-color: #333333;
+  
+}
+
+/* Dark Theme */
+.dark-theme {
+  --ion-color-primary: #2b4a91;
+  --ion-color-secondary: #2b4a91;
+  --ion-background-color: linear-gradient(to bottom, #1a1a2e, #16213e, #0f3460);
+  --ion-text-color: #cccccc;
+  --ion-text-color-secondary: #cccccc;
+  --ion-border-color: #404040;
+  --ion-shadow-color: rgba(0,0,0,0.3);
+  --ion-card-background: rgba(40, 40, 40, 0.95);
+  --ion-header-background: rgba(26, 26, 46, 0.9);
+  --ion-searchbar-background: #47494d;
+  --ion-searchbar-border: #4a5568;
+}
+
+/* Light Theme */
+.light-theme {
+  --ion-color-primary: #2b4a91;
+  --ion-color-secondary: #4a90e2;
+  --ion-background-color: linear-gradient(to bottom, #2b4a91, #4a90e2, white);
+  --ion-text-color: #333;
+  --ion-text-color-secondary: #666;
+  --ion-border-color: #f0f0f0;
+  --ion-shadow-color: rgba(0,0,0,0.1);
+  --ion-card-background: rgba(255, 255, 255, 0.95);
+  --ion-header-background: rgba(43, 74, 145, 0.9);
+  --ion-searchbar-background: #f8f9fa;
+  
+}
+
+/* Accessibility Fixes - Aria-hidden uyarılarını düzeltme */
+[aria-hidden="true"] button,
+[aria-hidden="true"] ion-button,
+[aria-hidden="true"] input,
+[aria-hidden="true"] select,
+[aria-hidden="true"] [tabindex] {
+  pointer-events: none !important;
+  tabindex: -1 !important;
+}
+
+/* Ion-Select Popover Stilleri - Beyaz Arka Plan */
+ion-select-popover {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --width: 350px !important;
+  --min-width: 300px !important;
+  --max-width: 400px !important;
+  --max-height: 600px !important;
+  --height: auto !important;
+}
+
+ion-select-popover .select-interface-option {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --min-height: 45px !important;
+  --padding-start: 20px !important;
+  --padding-end: 20px !important;
+}
+
+ion-select-popover .select-interface-option .alert-radio-label {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  padding: 12px 0 !important;
+}
+
+ion-select-popover .select-interface-option .alert-radio-outer-circle {
+  --border-color: #6a4c93 !important;
+}
+
+ion-select-popover .select-interface-option .alert-radio-inner-circle {
+  --background: #6a4c93 !important;
+}
+
+/* Popover genel stilleri */
+ion-popover {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --width: 350px !important;
+  --min-width: 300px !important;
+  --max-width: 400px !important;
+  --max-height: 600px !important;
+  --height: auto !important;
+}
+
+ion-popover .popover-content {
+  background: #ffffff !important;
+  color: #333333 !important;
+  width: 350px !important;
+  min-width: 300px !important;
+  max-width: 400px !important;
+  max-height: 600px !important;
+  height: auto !important;
+  overflow-y: auto !important;
+}
+
+/* Select option hover efekti */
+ion-select-popover .select-interface-option:hover {
+  --background: #f8f9fa !important;
+}
+
+.ion-page-hidden,
+.ion-page-hidden * {
+  pointer-events: none !important;
+}
+
+.ion-page-hidden [tabindex] {
+  tabindex: -1 !important;
+}
+
+/* Action Sheet Global Override - Çok güçlü */
+ion-action-sheet {
+  --background: #ffffff !important;
+  --ion-background: #ffffff !important;
+}
+
+ion-action-sheet .action-sheet-button {
+  --background: #ffffff !important;
+  --ion-background: #ffffff !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  --color: #333333 !important;
+  color: #333333 !important;
+}
+
+
+/* Tüm sheet'i beyaz yap */
+ion-action-sheet.hospital-sheet::part(content) {
+  background: #ffffff !important;
+  color: #111 !important;
+}
+
+/* Liste butonları */
+ion-action-sheet.hospital-sheet::part(button) {
+  background: #ffffff !important;
+  color: #111 !important;
+}
+
+/* Sadece “Vazgeç” (cancel) butonu */
+ion-action-sheet.hospital-sheet::part(cancel-button) {
+  background: #ffffff !important; /* ← beyaz */
+  color: #111 !important;
+  box-shadow: none !important;
+  border: none !important;
+}

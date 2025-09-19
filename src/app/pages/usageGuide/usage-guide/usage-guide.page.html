@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar style="--background: var(--ion-color-primary);">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" style="--color: white; margin-bottom: 10px; margin-top: 10px;">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: white;">{{ languageService.getText('usageGuide') }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="guide-content ion-padding">
+  <ion-list class="guide-list">
+    <ion-item lines="none">
+      <ion-label>
+        <h2>{{ languageService.getText('guideStartTitle') }}</h2>
+        <p>{{ languageService.getText('guideStartText1') }}</p>
+        <p>{{ languageService.getText('guideStartText2') }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item lines="none">
+      <ion-label>
+        <h2>{{ languageService.getText('guideAddMeasurementTitle') }}</h2>
+        <p>{{ languageService.getText('guideAddMeasurementText1') }}</p>
+        <p>{{ languageService.getText('guideAddMeasurementText2') }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item lines="none">
+      <ion-label>
+        <h2>{{ languageService.getText('guideChartsTitle') }}</h2>
+        <p>{{ languageService.getText('guideChartsText1') }}</p>
+        <p>{{ languageService.getText('guideChartsText2') }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item lines="none">
+      <ion-label>
+        <h2>{{ languageService.getText('guideReportsTitle') }}</h2>
+        <p>{{ languageService.getText('guideReportsText1') }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item lines="none">
+      <ion-label>
+        <h2>{{ languageService.getText('guideDataTitle') }}</h2>
+        <p>{{ languageService.getText('guideDataText1') }}</p>
+        <p>{{ languageService.getText('guideDataText2') }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item lines="none" class="faq-block">
+      <ion-label>
+        <h2>{{ languageService.getText('guideFaqTitle') }}</h2>
+        <p>{{ languageService.getText('guideFaqQ1') }}</p>
+        <p>{{ languageService.getText('guideFaqA1') }}</p>
+        <p class="gap"></p>
+        <p>{{ languageService.getText('guideFaqQ2') }}</p>
+        <p>{{ languageService.getText('guideFaqA2') }}</p>
+        <p class="gap"></p>
+        <p>{{ languageService.getText('guideFaqQ3') }}</p>
+        <p>{{ languageService.getText('guideFaqA3') }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
+
+

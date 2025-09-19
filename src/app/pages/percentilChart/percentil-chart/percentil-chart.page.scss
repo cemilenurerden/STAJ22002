@@ -1,0 +1,140 @@
+ion-header {
+  ion-toolbar {
+    --background: #265994;
+    
+    ion-title {
+      color: white;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    ion-buttons {
+      ion-icon {
+        cursor: pointer;
+        font-size: 30px;
+        margin: 15px 0;
+        transition: opacity 0.3s ease;
+        
+        &:hover {
+          opacity: 0.8;
+        }
+      }
+    }
+  }
+}
+
+ion-content {
+  --background: #f5f7fa;
+  
+  .container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .chart-container {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    
+    .chart-wrapper {
+      height: 400px;
+      position: relative;
+      
+      canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+    }
+  }
+  
+  .info-box {
+    background: #f8f9ff;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #e9ecef;
+    
+    h4 {
+      color: #6a4c93;
+      margin: 0 0 15px 0;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      
+      ion-icon {
+        margin-right: 10px;
+        color: #6a4c93;
+      }
+    }
+    
+    .info-content {
+      color: #666;
+      line-height: 1.6;
+      
+      p {
+        margin-bottom: 8px;
+        
+        strong {
+          color: #6a4c93;
+        }
+      }
+    }
+  }
+}
+
+// Responsive tasarım
+@media (max-width: 768px) {
+  ion-content {
+    .container {
+      padding: 15px;
+    }
+    
+    .chart-container {
+      padding: 20px;
+      
+      .chart-wrapper {
+        height: 300px;
+      }
+    }
+  }
+}
+
+// Chart.js özelleştirmeleri
+::ng-deep {
+  .chartjs-tooltip {
+    background: rgba(0, 0, 0, 0.8) !important;
+    border-radius: 8px !important;
+    color: white !important;
+    padding: 10px !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+  }
+  
+  .chartjs-legend {
+    ul {
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 15px !important;
+      
+      li {
+        display: flex !important;
+        align-items: center !important;
+        margin: 0 !important;
+        
+        span {
+          width: 20px !important;
+          height: 20px !important;
+          margin-right: 8px !important;
+          border-radius: 4px !important;
+        }
+      }
+    }
+  }
+}

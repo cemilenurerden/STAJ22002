@@ -1,0 +1,109 @@
+/* Simple Two-Section Tab Bar */
+.modern-tab-bar {
+  position: fixed;
+  bottom: 10px; /* Moved lower - reduced from 20px to 10px */
+  left: 47%; /* Sağa kaydırıldı - tam merkez için */
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  background: #1e3a8a;
+  border-radius: 50px;
+  padding: 6px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  gap: 12px;
+  z-index: 1000;
+  height: 55px;
+}
+
+/* Menü açıldığında tabbar'ı gizle */
+body.hide-tabbar .modern-tab-bar {
+  display: none !important;
+}
+
+/* Encapsulation-safe: hide when any ancestor has .hide-tabbar */
+:host-context(.hide-tabbar) .modern-tab-bar {
+  display: none !important;
+}
+
+.modern-tab-bar.hidden-by-menu.hide {
+  display: none !important;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: none;
+  border-radius: 25px;
+  min-height: 45px;
+  gap: 3px;
+  position: relative;
+  flex: 1;
+
+  ion-icon {
+    font-size: 20px;
+    color: #64748b;
+    transition: none;
+  }
+
+  span {
+    font-size: 10px;
+    color: #64748b;
+    font-weight: 500;
+    transition: none;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    
+    ion-icon {
+      color: #475569;
+    }
+    
+    span {
+      color: #475569;
+    }
+  }
+
+  &.active {
+    background: white;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+
+    ion-icon {
+      color: #1e293b;
+    }
+
+    span {
+      color: #1e293b;
+      font-weight: 600;
+    }
+  }
+}
+
+/* Sayfa geçiş animasyonlarını kapat */
+.tabs-content {
+  ion-router-outlet {
+    /* Tüm geçiş animasyonlarını kapat */
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Ionic sayfa geçiş animasyonlarını kapat */
+ion-page {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Router outlet içindeki sayfalar için */
+ion-router-outlet > * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}

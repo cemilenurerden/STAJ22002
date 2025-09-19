@@ -1,0 +1,337 @@
+// Hasta Detay Sayfası Stilleri
+
+ion-content {
+  --background: #f1f1f1;
+}
+
+// Yana kaydırma sistemi
+.measurement-row {
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  overflow: hidden;
+  
+  &:hover {
+    background-color: #f0f0f0 !important;
+  }
+  
+  &.swiped {
+    transform: translateX(120px);
+    box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+    
+    .swipe-actions {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}
+
+.swipe-actions {
+  position: absolute;
+  left: -120px;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.8));
+  border-radius: 8px 0 0 8px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  
+  .action-button {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    min-height: 45px;
+    
+    &.edit-button {
+      --color: #ff9500;
+      --background: rgba(255, 149, 0, 0.15);
+      border: 2px solid rgba(255, 149, 0, 0.3);
+      
+      &:hover {
+        --background: rgba(255, 149, 0, 0.25);
+        border-color: rgba(255, 149, 0, 0.5);
+      }
+    }
+    
+    &.delete-button {
+      --color: #ff3b30;
+      --background: rgba(255, 59, 48, 0.15);
+      border: 2px solid rgba(255, 59, 48, 0.3);
+      
+      &:hover {
+        --background: rgba(255, 59, 48, 0.25);
+        border-color: rgba(255, 59, 48, 0.5);
+      }
+    }
+    
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+}
+
+// Tablo responsive tasarım
+@media (max-width: 768px) {
+  table {
+    font-size: 12px;
+    
+    th, td {
+      padding: 8px 5px !important;
+    }
+  }
+  
+  .measurement-table {
+    overflow-x: auto;
+    
+    table {
+      min-width: 600px;
+    }
+  }
+}
+
+// Gradient kartlar için hover efekti
+.stat-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+}
+
+// Form alanları için focus efekti
+ion-item {
+  transition: all 0.3s ease;
+  
+  &:focus-within {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(106, 76, 147, 0.2);
+  }
+}
+
+// Buton hover efektleri
+ion-button {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+// Avatar hover efekti
+ion-avatar {
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// Kartlar için smooth geçiş
+.card {
+  transition: all 0.3s ease;
+}
+
+// Loading animasyonu
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+// Empty state için stil
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6c757d;
+  
+  ion-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+  }
+  
+  h3 {
+    margin: 20px 0 10px 0;
+    color: #495057;
+  }
+  
+  p {
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+/* Compact patient card */
+.patient-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.patient-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.patient-card__avatar {
+  width: 56px;
+  height: 56px;
+  background: #6a4c93;
+  overflow: hidden;
+}
+
+.patient-card__title {
+  flex: 1;
+}
+
+.patient-card__title h1 {
+  color: #6a4c93;
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.patient-card__meta {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 12px;
+  color: #555;
+  font-size: 13px;
+  align-items: center;
+}
+
+.patient-card__meta ion-icon {
+  margin-right: 6px;
+}
+
+.patient-card__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-edit {
+  --border-color: #28a745;
+  --color: #28a745;
+}
+
+.btn-add {
+  --background: #6a4c93;
+}
+
+// Tablo sütun boşlukları için
+.table {
+  th, td {
+    padding: 15px 25px !important; // Sütunlar arası boşluğu artırdım
+    text-align: center;
+  }
+  
+  th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #6a4c93;
+    border-bottom: 2px solid #e9ecef;
+  }
+  
+  td {
+    border-bottom: 1px solid #f5f5f5;
+    transition: background-color 0.2s ease;
+    
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+  
+  tr {
+    cursor: pointer;
+    
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+}
+
+.measurement-table .table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 14px;
+  table-layout: fixed; /* hücreler otomatik daralır */
+}
+
+.measurement-table .table th,
+.measurement-table .table td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  word-wrap: break-word;
+  white-space: normal; /* taşan yazı alt satıra geçsin */
+}
+
+.measurement-table .table thead th {
+  background: #f3f5f9;
+  font-weight: 600;
+  color: #334155;
+}
+
+.measurement-table .table tbody tr:hover {
+  background: #f6f8fc;
+  cursor: pointer;
+}
+
+/* Küçük ekranlar için yazı boyutunu düşür */
+@media (max-width: 768px) {
+  .measurement-table .table { font-size: 12px; }
+  .measurement-table .table th, .measurement-table .table td { padding: 8px 6px; }
+}
+
+// Form alanları için beyaz background
+ion-item {
+  --background: #ffffff !important;
+  --border-color: #e9ecef;
+  --border-radius: 8px;
+  margin-bottom: 8px;
+  
+  ion-label {
+    --color: #6a4c93;
+    font-weight: 500;
+  }
+  
+  ion-input, ion-datetime {
+    --background: #ffffff !important;
+    --color: #495057;
+    --placeholder-color: #adb5bd;
+    --placeholder-opacity: 0.7;
+  }
+  
+  ion-toggle {
+    --background: #e9ecef;
+    --background-checked: #6a4c93;
+    --handle-background: #ffffff;
+    --handle-background-checked: #ffffff;
+  }
+}
+
+// Form container için beyaz background
+.form-container {
+  --background: #ffffff !important;
+  border-radius: 12px;
+  margin: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}

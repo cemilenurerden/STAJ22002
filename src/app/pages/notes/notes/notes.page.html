@@ -1,0 +1,166 @@
+<ion-header [translucent]="true">
+  <ion-toolbar style="--background: var(--ion-color-primary);">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()" style="--color: white;">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: white;">{{ languageService.getText('notes') }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showAddNoteModal()" style="--color: white;">
+        <ion-icon name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" style="--padding-bottom: 80px;">
+  <!-- Not Ekleme Formu -->
+  <div *ngIf="showAddForm" style="background: var(--ion-card-background); margin: 16px; border-radius: 15px; padding: 20px; box-shadow: 0 4px 20px var(--ion-shadow-color);">
+    <h3 style="color: var(--ion-color-primary); margin: 0 0 20px 0; font-size: 20px; text-align: center;">
+      <ion-icon name="document-text-outline" style="margin-right: 10px;"></ion-icon>
+      {{ isEditMode ? languageService.getText('editNote') : languageService.getText('addNewNote') }}
+    </h3>
+    
+    <form (ngSubmit)="saveNote()">
+      <!-- Hasta Seçimi -->
+      <ion-item style="--background: var(--ion-item-background); --border-radius: 10px; margin-bottom: 15px;">
+        <ion-label position="stacked" style="color: var(--ion-color-primary); font-weight: 500;">
+          {{ languageService.getText('selectPatient') }}
+        </ion-label>
+        <ion-select 
+          [(ngModel)]="currentNote.patientId" 
+          name="patientId" 
+          required
+          placeholder="{{ languageService.getText('selectPatient') }}"
+          style="--background: var(--ion-item-background);">
+          <ion-select-option 
+            *ngFor="let patient of patients" 
+            [value]="patient.id">
+            {{ patient.firstName }} {{ patient.lastName }} ({{ patient.age }} {{ languageService.getText('ageUnit') }})
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- Not Başlığı -->
+      <ion-item style="--background: var(--ion-item-background); --border-radius: 10px; margin-bottom: 15px;">
+        <ion-label position="stacked" style="color: var(--ion-color-primary); font-weight: 500;">
+          {{ languageService.getText('noteTitle') }}
+        </ion-label>
+        <ion-input 
+          [(ngModel)]="currentNote.title" 
+          name="title" 
+          required
+          placeholder="{{ languageService.getText('enterNoteTitle') }}"
+          style="--background: var(--ion-item-background);">
+        </ion-input>
+      </ion-item>
+
+      <!-- Not İçeriği -->
+      <ion-item style="--background: var(--ion-item-background); --border-radius: 10px; margin-bottom: 20px;">
+        <ion-label position="stacked" style="color: var(--ion-color-primary); font-weight: 500;">
+          {{ languageService.getText('noteContent') }}
+        </ion-label>
+        <ion-textarea 
+          [(ngModel)]="currentNote.content" 
+          name="content" 
+          required
+          rows="6"
+          placeholder="{{ languageService.getText('enterNoteContent') }}"
+          style="--background: var(--ion-item-background);">
+        </ion-textarea>
+      </ion-item>
+
+      <!-- Butonlar -->
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <ion-button 
+          fill="outline" 
+          color="medium" 
+          (click)="cancelEdit()"
+          style="--border-radius: 25px;">
+          {{ languageService.getText('cancel') }}
+        </ion-button>
+        <ion-button 
+          type="submit" 
+          color="primary" 
+          style="--border-radius: 25px;">
+          <ion-icon name="{{ isEditMode ? 'checkmark' : 'save' }}" slot="start"></ion-icon>
+          {{ isEditMode ? languageService.getText('update') : languageService.getText('save') }}
+        </ion-button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Notlar Listesi -->
+  <div *ngIf="!showAddForm" style="padding: 16px;">
+    <!-- Arama Çubuğu -->
+    <ion-searchbar 
+      placeholder="{{ languageService.getText('searchNotes') }}" 
+      [(ngModel)]="searchTerm"
+      (ionInput)="filterNotes()"
+      style="--background: var(--ion-card-background); --border-radius: 15px; margin-bottom: 20px;">
+    </ion-searchbar>
+
+    <!-- Notlar -->
+    <div *ngIf="filteredNotes.length === 0" style="text-align: center; padding: 40px 20px; color: var(--ion-text-color-secondary);">
+      <ion-icon name="document-text-outline" style="font-size: 64px; margin-bottom: 20px; opacity: 0.5;"></ion-icon>
+      <h3>{{ languageService.getText('noNotes') }}</h3>
+      <p>{{ languageService.getText('startAddingNotes') }}</p>
+      <ion-button 
+        (click)="showAddNoteModal()" 
+        color="primary" 
+        style="--border-radius: 25px; margin-top: 20px;">
+        <ion-icon name="add" slot="start"></ion-icon>
+        {{ languageService.getText('addFirstNote') }}
+      </ion-button>
+    </div>
+
+    <div *ngFor="let note of filteredNotes; let i = index" 
+         style="background: var(--ion-card-background); margin-bottom: 16px; border-radius: 15px; padding: 20px; box-shadow: 0 4px 20px var(--ion-shadow-color);">
+      
+      <!-- Not Başlığı ve Tarih -->
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+        <div style="flex: 1;">
+          <h3 style="color: var(--ion-text-color); margin: 0 0 8px 0; font-size: 18px; font-weight: 600;">
+            {{ note.title }}
+          </h3>
+          <div style="display: flex; align-items: center; gap: 15px; color: var(--ion-text-color-secondary); font-size: 14px;">
+            <span>
+              <ion-icon name="person" style="margin-right: 5px;"></ion-icon>
+              {{ getPatientName(note.patientId) }}
+            </span>
+            <span>
+              <ion-icon name="calendar" style="margin-right: 5px;"></ion-icon>
+              {{ formatDate(note.createdAt) }}
+            </span>
+          </div>
+        </div>
+        
+        <!-- Düzenle/Sil Butonları -->
+        <div style="display: flex; gap: 8px;">
+          <ion-button 
+            fill="clear" 
+            size="small" 
+            color="primary" 
+            (click)="editNote(note)"
+            style="--color: var(--ion-color-primary);">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button 
+            fill="clear" 
+            size="small" 
+            color="danger" 
+            (click)="deleteNote(note)"
+            style="--color: var(--ion-color-danger);">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <!-- Not İçeriği -->
+      <div style="color: var(--ion-text-color); line-height: 1.6; white-space: pre-wrap;">
+        {{ note.content }}
+      </div>
+    </div>
+  </div>
+</ion-content>

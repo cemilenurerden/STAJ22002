@@ -1,0 +1,86 @@
+<!-- Settings Page with Theme Support -->
+<div class="settings-container" style="height: 100vh; background: var(--ion-background-color); overflow-y: auto;">
+  
+  <!-- Header with back button -->
+  <div class="settings-header" style="background: var(--ion-header-background); padding: 10px 15px 8px 15px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <ion-button fill="clear" (click)="goBack()" style="color: white; --padding-start: 0;">
+          <ion-icon name="arrow-back" style="font-size: 24px; color: white;"></ion-icon>
+        </ion-button>
+        <h2 style="margin: 0; font-size: 22px; font-weight: 300; color: white;">{{ languageService.getText('settings') }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Content -->
+  <div style="padding: 20px 16px;">
+    
+    <!-- Settings Items -->
+    <div class="settings-card" style="background: var(--ion-card-background); backdrop-filter: blur(10px); border-radius: 12px; padding: 0; margin-bottom: 16px; box-shadow: 0 4px 15px var(--ion-shadow-color); overflow: hidden;">
+      
+      
+
+      <!-- Bildirimler -->
+      <div class="settings-item" style="padding: 16px 20px; border-bottom: 1px solid var(--ion-border-color); display: flex; justify-content: space-between; align-items: center; cursor: pointer;" (click)="showNotificationSettings()">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <ion-icon name="notifications-outline" style="color: var(--ion-color-primary); font-size: 24px;"></ion-icon>
+          <span style="font-size: 16px; font-weight: 500; color: var(--ion-text-color);">{{ languageService.getText('notifications') }}</span>
+        </div>
+        <ion-icon name="chevron-forward-outline" style="color: #ccc; font-size: 20px;"></ion-icon>
+      </div>
+
+      
+
+      <!-- Koyu Mod -->
+      <div class="settings-item" style="padding: 16px 20px; border-bottom: 1px solid var(--ion-border-color); display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <ion-icon name="contrast-outline" style="color: var(--ion-color-primary); font-size: 24px;"></ion-icon>
+          <div>
+            <div style="font-size: 16px; font-weight: 500; color: var(--ion-text-color);">{{ languageService.getText('darkMode') }}</div>
+            <div style="font-size: 13px; color: var(--ion-text-color-secondary); margin-top: 2px;">{{ darkModeEnabled ? languageService.getText('darkModeEnabled') : languageService.getText('darkModeDisabled') }}</div>
+          </div>
+        </div>
+        
+        <!-- Custom Toggle -->
+        <div class="theme-toggle-small" (click)="toggleDarkMode()">
+          <div class="toggle-slider" [class.dark]="darkModeEnabled">
+            <ion-icon [name]="darkModeEnabled ? 'moon' : 'sunny'" style="font-size: 14px;"></ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yazı Tipi Boyutu -->
+      <div class="settings-item" style="padding: 16px 20px; border-bottom: 1px solid var(--ion-border-color); display: flex; justify-content: space-between; align-items: center; cursor: pointer;" (click)="showFontSizeOptions()">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <ion-icon name="text-outline" style="color: var(--ion-color-primary); font-size: 24px;"></ion-icon>
+          <div>
+            <div style="font-size: 16px; font-weight: 500; color: var(--ion-text-color);">{{ languageService.getText('fontSize') }}</div>
+            <div style="font-size: 13px; color: var(--ion-text-color-secondary); margin-top: 2px;">{{ getFontSizeText() }}</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="color: var(--ion-text-color-secondary); font-size: 14px;">{{ getFontSizeText() }}</span>
+          <ion-icon name="chevron-forward-outline" style="color: #ccc; font-size: 20px;"></ion-icon>
+        </div>
+      </div>
+
+      <!-- Dil -->
+      <div class="settings-item" style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;" (click)="showLanguageOptions()">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <ion-icon name="language-outline" style="color: var(--ion-color-primary); font-size: 24px;"></ion-icon>
+          <span style="font-size: 16px; font-weight: 500; color: var(--ion-text-color);">{{ languageService.getText('language') }}</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="color: var(--ion-text-color-secondary); font-size: 14px;">{{ languageService.getLanguageDisplayName(selectedLanguage) }}</span>
+          <ion-icon name="chevron-forward-outline" style="color: #ccc; font-size: 20px;"></ion-icon>
+        </div>
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+</div>

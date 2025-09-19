@@ -1,0 +1,583 @@
+.chatbot-content {
+  --background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); // Light blue gradient
+}
+
+// Modern Chat Container
+.chat-container {
+  padding: 24px 20px;
+  min-height: calc(100vh - 140px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// Modern Message Row
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 100%;
+  margin-bottom: 8px;
+  
+  &.bot-message {
+    justify-content: flex-start;
+    margin-right: 80px; // More space for breathing room
+  }
+  
+  &.user-message {
+    justify-content: flex-end;
+    margin-left: 80px;
+    flex-direction: row-reverse; // Avatar on right for user
+    margin-right: -14px; // push row a bit further to the right
+  }
+}
+
+// Remove bubble-level shift to avoid layout side effects
+
+// Modern Avatar Container - Positioned relative to message-time
+.avatar-container {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end; // Align to bottom of message bubble
+  margin-bottom: 35px; // Position diagonally above message-time
+}
+
+.bot-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #1976d2;
+  background: white;
+  padding: 3px;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.3);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 24px rgba(25, 118, 210, 0.4);
+  }
+}
+
+// Modern Message Bubbles
+.message-bubble {
+  position: relative;
+  max-width: calc(100% - 60px);
+  word-wrap: break-word;
+  animation: messageSlideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  backdrop-filter: blur(10px);
+  
+  &.bot-bubble {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px 20px 20px 8px;
+    border: 1px solid rgba(25, 118, 210, 0.1);
+    box-shadow: 
+      0 4px 20px rgba(25, 118, 210, 0.1),
+      0 2px 8px rgba(0, 0, 0, 0.05);
+    
+    // Modern subtle tail - positioned above message-time
+    &::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      bottom: 35px; // Positioned to align with avatar (above message-time)
+      width: 16px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(25, 118, 210, 0.1);
+      border-top: none;
+      border-right: none;
+      transform: rotate(45deg);
+      border-radius: 0 0 0 4px;
+    }
+  }
+  
+  &.user-bubble {
+    background: linear-gradient(135deg, #1976d2, #1565c0);
+    border-radius: 20px 20px 8px 20px;
+    color: white;
+    box-shadow: 
+      0 4px 20px rgba(25, 118, 210, 0.3),
+      0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    // Modern user tail
+    &::before {
+      content: '';
+      position: absolute;
+      right: -6px;
+      bottom: 12px;
+      width: 12px;
+      height: 12px;
+      background: #1565c0;
+      transform: rotate(45deg);
+      border-radius: 0 3px 0 0;
+    }
+  }
+
+  &.error-bubble {
+    background: rgba(244, 67, 54, 0.95);
+    border-radius: 20px 20px 20px 8px;
+    color: white;
+    border: 1px solid rgba(244, 67, 54, 0.2);
+    box-shadow: 
+      0 4px 20px rgba(244, 67, 54, 0.2),
+      0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      bottom: 35px;
+      width: 16px;
+      height: 16px;
+      background: rgba(244, 67, 54, 0.95);
+      border: 1px solid rgba(244, 67, 54, 0.2);
+      border-top: none;
+      border-right: none;
+      transform: rotate(45deg);
+      border-radius: 0 0 0 4px;
+    }
+  }
+
+  &.typing-bubble {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px 20px 20px 8px;
+    border: 1px solid rgba(25, 118, 210, 0.1);
+    box-shadow: 
+      0 4px 20px rgba(25, 118, 210, 0.1),
+      0 2px 8px rgba(0, 0, 0, 0.05);
+    animation: typingPulse 1.5s ease-in-out infinite;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      bottom: 35px;
+      width: 16px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(25, 118, 210, 0.1);
+      border-top: none;
+      border-right: none;
+      transform: rotate(45deg);
+      border-radius: 0 0 0 4px;
+    }
+  }
+}
+
+
+
+// Modern Message Content
+.message-content {
+  padding: 16px 20px 12px;
+  
+  h3 {
+    font-size: 19px;
+    color: #1976d2;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  
+  p {
+    font-size: 15px;
+    color: #37474f;
+    margin: 0;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  
+  .options-text {
+    font-size: 14px;
+    color: #546e7a;
+    margin: 0 0 16px 0;
+    font-weight: 500;
+  }
+}
+
+.percentile-form {
+  ion-item {
+    --background: transparent;
+    --border-color: transparent;
+    --inner-padding-end: 0;
+  }
+  ion-label {
+    font-size: 12px;
+    color: #607d8b;
+    margin-bottom: 6px;
+  }
+  ion-input, ion-select {
+    --background: #f5f7fa;
+    --padding-start: 10px;
+    --padding-end: 10px;
+    --border-radius: 10px;
+  }
+  .t-right {
+    text-align: right;
+  }
+  .no-p {
+    padding: 0;
+  }
+}
+
+// Table styling inside bot message
+// removed table styles
+
+// Modern Message Time
+.message-time {
+  font-size: 11px;
+  color: #90a4ae;
+  text-align: right;
+  padding: 0 20px 12px;
+  margin-top: 6px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+// Modern Options in Chat Bubble
+.quick-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  
+  .option-btn {
+    --border-radius: 16px;
+    --border-width: 2px;
+    --border-color: #1976d2;
+    --color: #1976d2;
+    --background: rgba(25, 118, 210, 0.05);
+    --padding-start: 14px;
+    --padding-end: 14px;
+    font-weight: 600;
+    height: 46px;
+    font-size: 15px;
+    margin: 0;
+    width: 100%;
+    letter-spacing: 0.3px;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.1);
+    
+    &:hover {
+      --background: rgba(25, 118, 210, 0.15);
+      --color: #0d47a1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(25, 118, 210, 0.2);
+    }
+    
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(25, 118, 210, 0.15);
+    }
+    
+    ion-icon {
+      font-size: 18px;
+      margin-right: 10px;
+    }
+  }
+}
+
+// Old quick-actions styles removed - now using chat-style options
+
+// Footer Chat Input Styles
+ion-footer {
+  &.ion-no-border {
+    border: none;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.chat-input-toolbar {
+  --background: white;
+  --color: inherit;
+  --border-width: 0;
+  --min-height: auto;
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.chat-input-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.input-item {
+  --background: transparent;
+  --border-color: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 8px;
+  width: 100%;
+  margin: 0;
+}
+
+.chat-input {
+  --background: #f5f5f5;
+  --padding: 12px 16px;
+  --border-radius: 25px;
+  width: 100%;
+}
+
+.send-button {
+  margin: 0;
+  --border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+/* Mobile Responsive for Modern Chat */
+@media only screen and (max-width: 768px) {
+  .chat-container {
+    padding: 20px 16px;
+    gap: 14px;
+  }
+  
+  // Adjust bubble tail for mobile positioning
+  .message-bubble.bot-bubble::before {
+    bottom: 28px; // Align with mobile avatar position
+  }
+  
+  .message-row {
+    gap: 10px;
+    
+    &.bot-message {
+      margin-right: 60px;
+    }
+    
+    &.user-message {
+      margin-left: 60px;
+      margin-right: -12px; // keep right shift on tablet/mobile
+    }
+  }
+  
+  .bot-avatar {
+    width: 52px;
+    height: 52px;
+    border-width: 3px;
+    padding: 3px;
+  }
+  
+  .avatar-container {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 28px; // Positioned above message-time on mobile
+  }
+  
+  .message-content {
+    padding: 14px 18px 10px;
+    
+    h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+    
+    p {
+      font-size: 14px;
+    }
+    
+    .options-text {
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+  }
+  
+  .message-time {
+    padding: 0 18px 10px;
+  }
+  
+  .quick-options {
+    gap: 8px;
+    
+    .option-btn {
+      height: 40px;
+      font-size: 13px;
+      
+      ion-icon {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .chat-input-toolbar {
+    padding: 12px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 20px));
+  }
+  
+  .input-item {
+    --inner-padding-end: 4px;
+  }
+  
+  .chat-input {
+    --padding: 10px 14px;
+  }
+  
+  .send-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Small Mobile Optimization */
+@media only screen and (max-width: 480px) {
+  .chat-container {
+    padding: 12px 8px;
+  }
+  
+  // Adjust bubble tail for small mobile positioning
+  .message-bubble.bot-bubble::before {
+    bottom: 25px; // Align with small mobile avatar position
+  }
+  
+  .message-row {
+    &.bot-message {
+      margin-right: 30px;
+    }
+    
+    &.user-message {
+      margin-left: 30px;
+      margin-right: -10px; // small right shift on small mobile
+    }
+  }
+  
+  .bot-avatar {
+    width: 48px;
+    height: 48px;
+    border-width: 3px;
+    padding: 2px;
+  }
+  
+  .avatar-container {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 25px; // Positioned above message-time on small mobile
+  }
+  
+  .message-content {
+    padding: 8px 12px 4px;
+    
+    h3 {
+      font-size: 15px;
+    }
+    
+    p, .options-text {
+      font-size: 13px;
+    }
+  }
+  
+  .quick-options .option-btn {
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .chat-input-toolbar {
+    padding: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 20px));
+  }
+  
+  .chat-input {
+    --padding: 8px 12px;
+  }
+  
+  .send-button {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@keyframes robotPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 30px rgba(79, 172, 254, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 10px 35px rgba(79, 172, 254, 0.4);
+  }
+}
+
+// Modern Message Animation
+@keyframes messageSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+    filter: blur(4px);
+  }
+  60% {
+    opacity: 0.8;
+    transform: translateY(-2px) scale(1.01);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+// Typing Indicator Styles
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  gap: 4px;
+  
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1976d2;
+    animation: typingDot 1.4s ease-in-out infinite both;
+    
+    &:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+    
+    &:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+    
+    &:nth-child(3) {
+      animation-delay: 0s;
+    }
+  }
+}
+
+@keyframes typingDot {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes typingPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes robotBlink {
+  0%, 90%, 100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  95% {
+    opacity: 0.3;
+    transform: scaleY(0.1);
+  }
+}

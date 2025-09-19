@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar class="gradient-toolbar" color="primary">
+    <ion-title>
+      
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="Close()">
+        <ion-icon name="exit-outline"></ion-icon>&nbsp; Kapat
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-radio-group (ionChange)="radioGroupChange($event)" [value]="selectVal">
+    <ion-list lines="none" class="modern-list">
+      <ion-searchbar
+        #input
+        (ionInput)="filterItems($event)"
+        style="margin: 10px 12px 10px 0px;">
+      </ion-searchbar>
+      <ion-item button detail="false" class="modern-item" *ngFor="let item of itemsTmp; let i = index"
+        (click)="selectVal = item[valField]" [class.selected]="selectVal === item[valField]">
+        <ion-label class="modern-label">{{ item[textField] }}</ion-label>
+        <ion-radio slot="end" [value]="item[valField]"></ion-radio>
+      </ion-item>
+    </ion-list>
+  </ion-radio-group>
+</ion-content>
+
+<ion-footer>
+  <div class="modern-footer">
+    <div class="footer-section" *ngIf="sayfa == 1">
+      <div class="footer-item">
+        <ion-label class="footer-label">Bütçe Yılı :</ion-label>
+        <ion-datetime-button datetime="datetime1" class="modern-datetime-btn"></ion-datetime-button>
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+          <ion-datetime
+              #datetime1
+              [showDefaultButtons]="true"
+              [(ngModel)]="butceYili"
+              displayFormat="YYYY"
+              cancelText = "İptal"
+              doneText = "Tamam"
+              id="datetime1"
+              presentation="date">
+          </ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </div>
+      
+      <div class="footer-item">
+        <ion-select label="Bütçe Tipi" [(ngModel)]="butceTipi" cancelText="Kapat" okText="Tamam" class="modern-select">
+          <ion-select-option *ngFor="let item of butceTipiList" [value]="item.value">{{ item.dsc }}</ion-select-option>
+        </ion-select>
+      </div>
+    </div>
+    
+    <div class="footer-actions">
+      <div class="selection-info">
+        <span class="selected-text" *ngIf="findSelect(selectVal).length > 0">
+          {{ findSelect(selectVal)[0][textField] }}
+        </span>
+        <span class="placeholder-text" *ngIf="selectVal==null">
+          Lütfen Seçim Yapınız
+        </span>
+      </div>
+      
+      <ion-button *ngIf="selectVal!=null" (click)="Save()" class="modern-select-btn">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <span>SEÇ</span>
+      </ion-button>
+    </div>
+  </div>
+</ion-footer>

@@ -1,0 +1,98 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/patient-list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gebe Takip</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div style="padding: 12px; display: grid; gap: 12px;">
+    <!-- Servis / Poliklinik Segment -->
+    <ion-segment [(ngModel)]="segmentVal" (ionChange)="onSegmentChange($event)">
+      <ion-segment-button value="servis">Servis</ion-segment-button>
+      <ion-segment-button value="poliklinik">Poliklinik</ion-segment-button>
+    </ion-segment>
+
+    <!-- SERVİS BİRİMİ -->
+    <div *ngIf="segmentVal === 'servis'">
+      <ion-item button id="servis-trigger" lines="full">
+        <ion-label>Servis Birimi Seçiniz</ion-label>
+        <ion-note slot="end">{{ selectedServisLabel || 'Seçiniz' }}</ion-note>
+      </ion-item>
+      <ion-popover trigger="servis-trigger" [dismissOnSelect]="false" size="auto">
+        <ng-template>
+          <ion-content class="ion-padding">
+            <ion-searchbar placeholder="Ara..." debounce="100" (ionInput)="onServisSearch($event)"></ion-searchbar>
+            <ion-list inset="true">
+              <ion-item button detail="false" *ngFor="let s of filteredServisList" (click)="onServisSelect(s, $event)">
+                {{ s.birimAdi || s.adi || s.ad || s.skrsKlinikKodu }}
+              </ion-item>
+              <ion-item *ngIf="filteredServisList.length === 0"><ion-note>Sonuç bulunamadı</ion-note></ion-item>
+            </ion-list>
+          </ion-content>
+        </ng-template>
+      </ion-popover>
+    </div>
+
+    <!-- POLİKLİNİK BİRİMİ -->
+    <div *ngIf="segmentVal === 'poliklinik'">
+      <ion-item button id="poliklinik-trigger" lines="full">
+        <ion-label>Poliklinik Birimi Seçiniz</ion-label>
+        <ion-note slot="end">{{ selectedPoliklinikLabel || 'Seçiniz' }}</ion-note>
+      </ion-item>
+      <ion-popover trigger="poliklinik-trigger" [dismissOnSelect]="false" size="auto">
+        <ng-template>
+          <ion-content class="ion-padding">
+            <ion-searchbar placeholder="Ara..." debounce="100" (ionInput)="onPoliklinikSearch($event)"></ion-searchbar>
+            <ion-list inset="true">
+              <ion-item button detail="false" *ngFor="let b of filteredPoliklinikList" (click)="onPoliklinikSelect(b, $event)">
+                {{ b.adi || b.birimAdi || b.ad }}
+              </ion-item>
+              <ion-item *ngIf="filteredPoliklinikList.length === 0"><ion-note>Sonuç bulunamadı</ion-note></ion-item>
+            </ion-list>
+          </ion-content>
+        </ng-template>
+      </ion-popover>
+    </div>
+
+    <!-- Hasta Seçimi -->
+    <ion-item button id="hasta-sec-trigger" lines="full">
+      <ion-label>Hasta Seçiniz</ion-label>
+      <ion-note slot="end">{{ selectedHastaLabel || 'Seçiniz' }}</ion-note>
+    </ion-item>
+
+    <ion-popover trigger="hasta-sec-trigger" [dismissOnSelect]="false" size="auto">
+      <ng-template>
+        <ion-content class="ion-padding">
+          <ion-searchbar placeholder="Ara..." debounce="100" (ionInput)="onHastaSearch($event)"></ion-searchbar>
+          <ion-list inset="true">
+            <ion-item button detail="false" *ngFor="let h of filteredHastaList" (click)="onHastaSelect(h, $event)">
+              {{ h.hastaAdiSoyadi || h.firstName + ' ' + h.lastName || h.hastaId }}
+            </ion-item>
+            <ion-item *ngIf="filteredHastaList.length === 0"><ion-note>Sonuç bulunamadı</ion-note></ion-item>
+          </ion-list>
+        </ion-content>
+      </ng-template>
+    </ion-popover>
+
+    <ion-button expand="block" [disabled]="!secilenHasta.length" (click)="getHastaGebelikler(false)">Gebelik Kayıtlarını Getir</ion-button>
+
+    <!-- Basit Listeleme -->
+    <ion-list *ngIf="dataSource && dataSource.length">
+      <ion-item *ngFor="let r of dataSource">
+        <ion-label>
+          <div><strong>Hasta:</strong> {{ r.hastaAdSoyad || '-' }}</div>
+          <div><strong>Birim:</strong> {{ r.birimDsc || '-' }}</div>
+          <div><strong>Protokol No:</strong> {{ r.protokolNo || '-' }}</div>
+          <div><strong>Gebelik Haftası:</strong> {{ r.txtGebelikHaftasi || (r.gebelikHaftasi ? (r.gebelikHaftasi + ' hafta') : '-') }}</div>
+          <div><strong>Son Adet Tarihi:</strong> {{ r.sonAdetTarihi || r.gebelikBaslamaTarihi || '-' }}</div>
+          <div><strong>Beklenen Doğum:</strong> {{ r.beklenenDogumTarihi || r.beklenenDogum || '-' }}</div>
+          <div><strong>Kayıt Tarihi:</strong> {{ r.kayitTarihi || '-' }}</div>
+          <div><strong>İşlem Zamanı:</strong> {{ r.islemZamani || '-' }}</div>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

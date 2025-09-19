@@ -1,0 +1,51 @@
+<div #dockContainer 
+     class="floating-dock"
+     [class.visible]="isVisible"
+     [class.expanded]="isExpanded"
+     [class.dragging]="isDragging"
+     [class.dock-active]="isDockActive"
+     [class.snapping]="isSnapping"
+     (click)="onDockClick($event)"
+     (mousedown)="onDragStart($event)"
+     (touchstart)="onDragStart($event)">
+  
+  <!-- Main dock button -->
+  <div class="dock-main-button" 
+       [class.expanded]="isExpanded"
+       [class.clicked]="isClicked">
+    <div class="robot-avatar">
+      <div class="robot-main-icon"></div>
+    </div>
+    <ion-icon [name]="'close'" class="close-icon" [class.show]="isExpanded"></ion-icon>
+  </div>
+
+  <!-- New Speech Bubble Design -->
+  <div class="speech-bubble-container" [class.show]="isExpanded">
+    <!-- Main speech bubble -->
+    <div class="speech-bubble main-bubble" 
+         [class.animate]="isExpanded"
+         (click)="navigateToChat($event)">
+      <div class="bubble-text">Fly Bot ile sohbet edin!</div>
+      <div class="bubble-tail"></div>
+      <ion-ripple-effect></ion-ripple-effect>
+    </div>
+    
+    <!-- Small bubbles animation -->
+    <div class="small-bubbles">
+      <div class="bubble small-bubble-1" [class.animate]="isExpanded"></div>
+      <div class="bubble small-bubble-2" [class.animate]="isExpanded"></div>
+      <div class="bubble small-bubble-3" [class.animate]="isExpanded"></div>
+    </div>
+  </div>
+
+  <!-- Drag indicator -->
+  <div class="drag-indicator" [class.show]="isDragging">
+    <ion-icon name="move"></ion-icon>
+  </div>
+</div>
+
+<!-- Backdrop for closing dock when clicking outside -->
+<div *ngIf="isDockActive" 
+     class="dock-backdrop" 
+     [class.active]="isExpanded"
+     (click)="closeDock()"></div>

@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar style="--background: var(--ion-color-primary) ;">
+    <ion-buttons slot="start" style="margin-bottom: 10px; margin-top: 10px;">
+      <ion-button (click)="goBack()" style="--color: white;">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title style="color: white; ">{{ languageService.getText('privacyAndKvkk') }}</ion-title>
+  </ion-toolbar>
+  
+</ion-header>
+
+<ion-content class="about-content ion-padding">
+  <ion-list class="about-list">
+    <ion-item button detail="true" (click)="openKvkkHub()">
+      <ion-icon slot="start" name="shield-checkmark-outline"></ion-icon>
+      <ion-label>KVKK / Aydınlatma – Başvuru – Çerez</ion-label>
+    </ion-item>
+
+    <ion-item button detail="true" (click)="openPrivacyPdf()">
+      <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+      <ion-label>Gizlilik Politikası (PDF)</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
+

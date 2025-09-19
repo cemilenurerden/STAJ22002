@@ -1,0 +1,1003 @@
+.floating-dock {
+  position: fixed;
+  bottom: 80px; /* Tab bar'ın üstü */
+  right: 20px; /* Sağ kenarda sabit */
+  z-index: 9999;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-origin: center;
+  opacity: 0;
+  visibility: hidden;
+  user-select: none;
+  pointer-events: auto; /* Click'lere izin ver */
+  cursor: pointer; /* Click cursor'u göster */
+  
+  /* Mobil cihazlarda temel display ayarı */
+  display: block;
+  
+  /* Drag için temiz başlangıç */
+  transform: none;
+
+  &.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto !important;
+  }
+  
+  &:not(.visible) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  
+  /* Magnetic snap animation - daha yavaş */
+  &.snapping {
+    transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    
+    .dock-main-button {
+      transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+  }
+
+  // Remove the old blur effect from here
+
+  &.dragging {
+    transition: none;
+    cursor: grabbing;
+    z-index: 10001 !important; /* Dragging sırasında en üstte olsun */
+    position: fixed !important; /* Dragging sırasında position'ı garanti et */
+    
+    .dock-main-button {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      
+      &::before {
+        width: 100px;
+        height: 100px;
+        opacity: 0.8;
+        background: radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.6) 0%,
+          rgba(224, 224, 224, 0.5) 25%,
+          rgba(192, 192, 192, 0.4) 50%,
+          rgba(128, 128, 128, 0.3) 75%,
+          transparent 100%
+        );
+      }
+      
+      &::after {
+        width: 130px;
+        height: 130px;
+        opacity: 0.6;
+        background: radial-gradient(
+          circle at center,
+          rgba(240, 240, 240, 0.35) 0%,
+          rgba(210, 210, 210, 0.25) 30%,
+          rgba(180, 180, 180, 0.2) 60%,
+          rgba(150, 150, 150, 0.15) 80%,
+          transparent 100%
+        );
+      }
+    }
+  }
+}
+
+.dock-main-button {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 30%, #c0c0c0 70%, #808080 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  backdrop-filter: blur(10px);
+  transform: scale(1);
+
+  box-shadow: 0 4px 15px rgba(192, 192, 192, 0.3);
+
+  &.expanded {
+    transform: scale(1.15);
+    box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  }
+  
+  &.clicked {
+    transform: scale(0.95);
+    transition: all 0.1s ease;
+  }
+  
+  &.expanded.clicked {
+    transform: scale(1.1);
+  }
+
+  // Işın efekti - daha küçük ve yumuşak
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(224, 224, 224, 0.2) 25%,
+      rgba(192, 192, 192, 0.15) 50%,
+      rgba(128, 128, 128, 0.1) 75%,
+      transparent 100%
+    );
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.4;
+    transition: all 0.3s ease;
+  }
+
+  // İkinci katman ışın efekti - daha küçük ve yumuşak
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(
+      circle at center,
+      rgba(245, 245, 245, 0.15) 0%,
+      rgba(220, 220, 220, 0.1) 30%,
+      rgba(190, 190, 190, 0.08) 60%,
+      rgba(160, 160, 160, 0.05) 80%,
+      transparent 100%
+    );
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+  }
+
+  &:hover {
+    transform: scale(1.05);
+    
+    &::before {
+      width: 140px;
+      height: 140px;
+      opacity: 0.9;
+    }
+    
+    &::after {
+      width: 180px;
+      height: 180px;
+      opacity: 0.7;
+    }
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  .close-icon {
+    font-size: 18px;
+    color: white;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: scale(0.5) rotate(180deg);
+    display: none !important; /* Close icon'unu tamamen gizle */
+    
+    &.show {
+      opacity: 0; /* Show state'inde de görünmesin */
+      transform: scale(1) rotate(0deg);
+      display: none !important;
+    }
+  }
+
+  .robot-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f0f0f0 0%, #d0d0d0 50%, #b0b0b0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    opacity: 1 !important; /* Her zaman görünür */
+    transform: scale(1) !important; /* Her zaman normal boyut */
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+    animation: robotFloat 3s ease-in-out infinite;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    
+    &.hide {
+      opacity: 1 !important; /* Hide class'ı bile etkisiz */
+      transform: scale(1) !important; /* Normal boyutta kal */
+    }
+  }
+  
+  .robot-main-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 60%;
+    background-image: url('/assets/icon/akgun-robot.png');
+    background-size: 120%;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    animation: robotSimpleFloat 4s ease-in-out infinite;
+    transition: all 0.3s ease;
+    z-index: 2;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    
+    &:hover {
+      animation: robotSimplePulse 1s ease-in-out infinite;
+      transform: scale(1.05);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+}
+
+/* New Speech Bubble Container */
+.speech-bubble-container {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 20px); /* Sağ tarafta olduğu için sola açılır */
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 10;
+  
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Main Speech Bubble */
+.speech-bubble.main-bubble {
+  position: relative;
+  background: white;
+  color: #333;
+  padding: 15px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transform: scale(0) translateX(30px);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 2px solid #f0f0f0;
+  overflow: hidden; /* Ripple efekti için gerekli */
+  
+  /* Ripple efekt rengi */
+  ion-ripple-effect {
+    color: #4facfe;
+  }
+  
+  /* Speech bubble tail pointing right */
+  .bubble-tail {
+    position: absolute;
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-left: 15px solid white;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    filter: drop-shadow(2px 0 5px rgba(0, 0, 0, 0.1));
+  }
+  
+  &.animate {
+    transform: scale(1) translateX(0);
+    transition-delay: 0.3s;
+  }
+  
+  &:hover {
+    transform: scale(1.05) translateX(-5px);
+    box-shadow: 0 12px 40px rgba(79, 172, 254, 0.3);
+    background: linear-gradient(135deg, #f8f9ff 0%, #e8f4ff 100%);
+    border-color: #4facfe;
+    
+    .bubble-tail {
+      border-left-color: #f8f9ff;
+    }
+  }
+  
+  &:active {
+    transform: scale(0.98) translateX(0);
+    transition: all 0.1s ease;
+  }
+}
+
+/* Small Bubbles Animation */
+.small-bubbles {
+  position: absolute;
+  right: 20px; /* Sağ taraftan bubbles */
+  bottom: -25px;
+  
+  .bubble {
+    position: absolute;
+    background: rgba(79, 172, 254, 0.3);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  .small-bubble-1 {
+    width: 8px;
+    height: 8px;
+    right: 0;
+    bottom: 0;
+    
+    &.animate {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: 0.1s;
+      animation: bubbleFloat1 2s ease-in-out infinite 0.1s;
+    }
+  }
+  
+  .small-bubble-2 {
+    width: 6px;
+    height: 6px;
+    right: 15px;
+    bottom: 8px;
+    
+    &.animate {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: 0.2s;
+      animation: bubbleFloat2 2s ease-in-out infinite 0.2s;
+    }
+  }
+  
+  .small-bubble-3 {
+    width: 4px;
+    height: 4px;
+    right: 25px;
+    bottom: 15px;
+    
+    &.animate {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: 0.3s;
+      animation: bubbleFloat3 2s ease-in-out infinite 0.3s;
+    }
+  }
+}
+
+.dock-items {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  // Varsayılan: aşağı
+  &.direction-bottom {
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px) scale(0.8);
+    
+    &.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+  }
+
+  // Yukarı
+  &.direction-top {
+    bottom: 55px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px) scale(0.8);
+    
+    &.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+  }
+
+  // Sol üst
+  &.direction-top-left {
+    bottom: 55px;
+    right: 55px;
+    transform: translateX(20px) translateY(20px) scale(0.8);
+    
+    &.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) translateY(0) scale(1);
+    }
+  }
+
+  // Sağ üst  
+  &.direction-top-right {
+    bottom: 55px;
+    left: 55px;
+    transform: translateX(-20px) translateY(20px) scale(0.8);
+    
+    &.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) translateY(0) scale(1);
+    }
+  }
+
+  // Sol alt
+  &.direction-bottom-left {
+    top: 55px;
+    right: 55px;
+    transform: translateX(20px) translateY(-20px) scale(0.8);
+    
+    &.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) translateY(0) scale(1);
+    }
+  }
+
+  // Sağ alt
+  &.direction-bottom-right {
+    top: 55px;
+    left: 55px;
+    transform: translateX(-20px) translateY(-20px) scale(0.8);
+    
+    &.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) translateY(0) scale(1);
+    }
+  }
+}
+
+.dock-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  animation: slideIn 0.3s ease forwards;
+  animation-delay: var(--item-delay, 0s);
+  opacity: 0;
+  transform: translateX(-20px);
+
+  .dock-items.show & {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.dock-item-button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--item-color, #667eea);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  /* Robot PNG için özel stil */
+  .robot-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background-image: url('/assets/icon/robot.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: robotBounce 3s ease-in-out infinite;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      animation: robotWiggle 0.6s ease-in-out infinite;
+      transform: scale(1.15);
+      filter: brightness(1.2);
+    }
+  }
+
+  ion-icon {
+    font-size: 20px;
+    color: white;
+    
+    /* Ionic'in otomatik class'larını override et */
+    &.ionicon,
+    &.s-ion-icon {
+      display: none !important;
+    }
+  }
+}
+
+.dock-item-label {
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 10px 16px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15), 
+              0 0 0 1px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 10;
+  position: relative;
+  
+  /* Konuşma baloncuğu kuyruk */
+  &::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+
+
+/* Label positioning - Her zaman üste açılır */
+.dock-items {
+  .dock-item-label {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 15px);
+    transform: translateX(-50%) scale(0.8) translateY(15px);
+    
+    /* Konuşma baloncuğu kuyruk - aşağı işaret eder */
+    &::after {
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid rgba(255, 255, 255, 0.95);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+  }
+  
+  /* Show state - tüm yönler için aynı */
+  &.show .dock-item-label {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) translateY(0);
+    transition-delay: calc(var(--item-delay, 0s) + 0.1s);
+    
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+.dock-item.active {
+  .dock-item-button {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    transform: scale(1.1);
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+  }
+
+  .dock-item-label {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 25px rgba(255, 107, 107, 0.4), 
+                0 0 0 1px rgba(255, 255, 255, 0.7);
+    transform: translateX(-50%) scale(1.05) translateY(0);
+    
+    /* Active state için konuşma baloncuğu kuyruk */
+    &::after {
+      border-top-color: #ff6b6b;
+    }
+  }
+}
+
+.drag-indicator {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  ion-icon {
+    font-size: 14px;
+    color: #666;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes robotFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+@keyframes robotBlink {
+  0%, 90%, 100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  95% {
+    opacity: 0.3;
+    transform: scaleY(0.1);
+  }
+}
+
+/* Yeni Robot Animasyonları */
+@keyframes robotPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes robotSimpleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes robotSimplePulse {
+  0%, 100% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+@keyframes robotBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-3px) scale(1.02);
+  }
+  50% {
+    transform: translateY(0px) scale(1);
+  }
+  75% {
+    transform: translateY(-1px) scale(1.01);
+  }
+}
+
+@keyframes robotWiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1.15);
+  }
+  25% {
+    transform: rotate(5deg) scale(1.15);
+  }
+  50% {
+    transform: rotate(-5deg) scale(1.15);
+  }
+  75% {
+    transform: rotate(3deg) scale(1.15);
+  }
+}
+
+@keyframes speechBubbleFloat {
+  0%, 100% {
+    transform: translateY(-50%) translateX(10px) scale(1);
+  }
+  50% {
+    transform: translateY(-50%) translateX(5px) scale(1.02);
+  }
+}
+
+@keyframes bubbleFloat1 {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.1) translateY(-3px);
+  }
+}
+
+@keyframes bubbleFloat2 {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.2) translateY(-5px);
+  }
+}
+
+@keyframes bubbleFloat3 {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.3) translateY(-7px);
+  }
+}
+
+/* Magnetic snap için smooth easing */
+@keyframes magneticSnap {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Backdrop with blur effect
+.dock-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.4); /* Biraz daha koyu */
+  backdrop-filter: blur(15px); /* Daha güçlü blur */
+  -webkit-backdrop-filter: blur(15px); /* Safari support */
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  
+  /* Aktif olduğunda göster */
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// Mobile specific styles
+@media (max-width: 768px) {
+  .floating-dock {
+    /* Mobilde positioning ayarları */
+    z-index: 10000 !important;
+    position: fixed !important;
+    
+    &.expanded {
+      .dock-items {
+        gap: 8px;
+      }
+    }
+    
+    /* Dragging olmadığı zaman default pozisyon */
+    &:not(.dragging) {
+      bottom: 80px; /* Tab bar üstü */
+      right: 10px; /* Sağ kenarda sabit */
+      left: auto;
+      top: auto;
+      transform: none;
+    }
+  }
+
+  .dock-main-button {
+    width: 56px;
+    height: 56px;
+    
+    &.expanded {
+      transform: scale(1.2);
+    }
+    
+    &.clicked {
+      transform: scale(0.9);
+    }
+    
+    &.expanded.clicked {
+      transform: scale(1.15);
+    }
+    
+    .close-icon {
+      font-size: 16px;
+      display: none !important; /* Mobilde de gizle */
+    }
+    
+    .robot-avatar {
+      width: 52px;
+      height: 52px;
+      
+      .robot-main-icon {
+        width: 52px;
+        height: 52px;
+      }
+      
+      /* Mobilde chatbot penceresi - konuşma balonu kaldırıldı */
+    }
+    
+    &::before {
+      width: 70px;
+      height: 70px;
+    }
+  }
+
+  /* Mobilde speech bubble */
+  .speech-bubble-container {
+    right: calc(100% + 15px); /* Sağ tarafta olduğu için sola açılır */
+  }
+  
+  .speech-bubble.main-bubble {
+    padding: 10px 15px;
+    font-size: 12px;
+    border-radius: 20px;
+    
+    .bubble-tail {
+      right: -12px;
+      border-left-width: 12px;
+      border-right-width: 0;
+      border-top-width: 10px;
+      border-bottom-width: 10px;
+    }
+  }
+  
+  .small-bubbles {
+    right: 15px; /* Sağ taraftan bubbles */
+    bottom: -20px;
+    
+    .small-bubble-1 {
+      width: 6px;
+      height: 6px;
+    }
+    
+    .small-bubble-2 {
+      width: 5px;
+      height: 5px;
+    }
+    
+    .small-bubble-3 {
+      width: 4px;
+      height: 4px;
+    }
+  }
+  
+  /* Mobilde dragging feedback'i */
+  .floating-dock.dragging {
+    .dock-main-button {
+      transform: scale(1.2); /* Mobilde biraz daha büyük */
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      
+      &::before {
+        width: 80px;
+        height: 80px;
+        opacity: 0.9;
+      }
+      
+      &::after {
+        width: 100px;
+        height: 100px;
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .dock-item-label {
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    
+    &::after {
+      border-left-width: 8px;
+      border-right-width: 8px;
+      border-top-width: 8px;
+      bottom: -8px;
+    }
+  }
+
+  .dock-item-button {
+    width: 45px;
+    height: 45px;
+    
+    .robot-icon {
+      width: 45px;
+      height: 45px;
+    }
+
+    ion-icon {
+      font-size: 18px;
+      
+      /* Mobilde de Ionic class'larını gizle */
+      &.ionicon,
+      &.s-ion-icon {
+        display: none !important;
+      }
+    }
+  }
+}
+
+// Responsive positioning
+@media (max-width: 480px) {
+  .floating-dock {
+    /* Çok küçük ekranlarda positioning ayarları */
+    z-index: 10000 !important;
+    
+    /* Dragging olmadığı zaman küçük ekran pozisyonu */
+    &:not(.dragging) {
+      bottom: 70px; /* Tab bar üstü - küçük ekran */
+      right: 5px;
+      left: auto;
+      top: auto;
+      transform: none;
+    }
+    
+    .dock-items {
+      left: 0;
+      transform: none;
+
+      &.show {
+        transform: translateY(0) scale(1);
+      }
+    }
+  }
+  
+  .dock-main-button {
+    width: 54px;
+    height: 54px;
+    
+    &::before {
+      width: 60px;
+      height: 60px;
+    }
+    
+    &::after {
+      width: 80px;
+      height: 80px;
+    }
+  }
+}

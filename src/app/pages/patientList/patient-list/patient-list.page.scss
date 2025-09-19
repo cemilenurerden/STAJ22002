@@ -1,0 +1,180 @@
+/* Patient Search Bar */
+.patient-searchbar {
+  --background: var(--ion-searchbar-background);
+  --border-radius: 15px;
+  margin-bottom: 20px;
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--ion-text-color-secondary);
+  --icon-color: var(--ion-text-color-secondary);
+  --border-width: 0;
+  --border-style: none;
+  transition: all 0.3s ease;
+}
+
+/* Theme-specific adjustments are now handled by global CSS variables */
+
+/* Poliklinik birim seçimi - sade stil */
+.birim-select-container {
+  margin: 10px 0 12px;
+}
+
+.birim-select-container ion-select,
+.birim-select-container .birim-select {
+  --background: #fff;
+  --border-radius: 10px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 2px;
+  --padding-bottom: 2px;
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--ion-text-color-step-600, #6b7280);
+  --min-height: 36px;
+  font-size: 14px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.birim-select-container ion-select:focus-within {
+  border-color: var(--ion-color-primary);
+  box-shadow: 0 0 0 3px rgba(56, 128, 255, 0.12);
+}
+
+/* Popover içindeki seçenekler için hafif iyileştirme */
+ion-select-popover .select-interface-option .alert-radio-label,
+ion-popover .select-interface-option .alert-radio-label {
+  font-size: 14px;
+}
+
+/* Ion-Select Popover Özel Stilleri */  //    DROPDOWN MENU BİRİMLERİ LİSTELEME
+ion-select-popover {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --width: 350px !important;
+  --min-width: 300px !important;
+  --max-width: 400px !important;
+  --max-height: 600px !important;
+  --height: auto !important;
+}
+
+ion-select-popover .select-interface-option {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --min-height: 45px !important;
+  --padding-start: 20px !important;
+  --padding-end: 20px !important;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+ion-select-popover .select-interface-option:last-child {
+  border-bottom: none;
+}
+
+ion-select-popover .select-interface-option:hover {
+  --background: #f8f9fa !important;
+}
+
+/* Popover genel stilleri */
+ion-popover {
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --width: 350px !important;
+  --min-width: 300px !important;
+  --max-width: 400px !important;
+  --max-height: 600px !important;
+  --height: auto !important;
+}
+
+ion-popover .popover-content {
+  background: #ffffff !important;
+  color: #333333 !important;
+  width: 350px !important;
+  min-width: 300px !important;
+  max-width: 400px !important;
+  max-height: 600px !important;
+  height: auto !important;
+  overflow-y: auto !important;
+}
+
+/* Sayfa üstü arama */
+.patient-searchbar {
+  --background: var(--ion-searchbar-background);
+  --border-radius: 15px;
+  margin-bottom: 20px;
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--ion-text-color-secondary);
+  --icon-color: var(--ion-text-color-secondary);
+  --border-width: 0;
+  --border-style: none;
+  transition: all 0.3s ease;
+}
+
+/* Birim tetikleyici satır */
+.birim-select-container {
+  margin: 10px 0 12px;
+}
+.birim-select-container .birim-select {
+  --background: #fff;
+  --border-radius: 10px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --min-height: 40px;
+  font-size: 14px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* ============ POPOVER: Tamamen beyaz tema ============ */
+.white-popover {
+  /* Popover kapsayıcı (shadow root) için tema değişkenleri */
+  --background: #ffffff !important;
+  --color: #333333 !important;
+  --width: 350px;
+  --min-width: 300px;
+  --max-width: 400px;
+  --max-height: 600px;
+}
+
+/* Popover içindeki ion-content’in arka planı (gradient override) */
+.white-popover ion-content {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  color: #333333 !important;
+}
+
+/* Liste ve item arka planları düz beyaz */
+.white-popover ion-list {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  padding-top: 0;
+  padding-bottom: 8px;
+}
+
+.white-popover .popover-item,
+.white-popover ion-item {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  color: #333333 !important;
+  border-radius: 10px;
+  margin: 6px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* Hover/active odak durumları */
+.white-popover ion-item:hover,
+.white-popover ion-item.ion-focused {
+  background: #f8f9fa !important;
+}
+
+/* Popover içindeki arama çubuğu */
+.white-popover .popover-searchbar {
+  --background: #f4f6f8;
+  --border-radius: 10px;
+  margin-bottom: 10px;
+  --icon-color: #667085;
+  --placeholder-color: #667085;
+  --color: #111;
+}
+
+/* Liste maksimum yükseklik ve scroll */
+.popover-list {
+  max-height: 420px;
+  overflow: auto;
+}

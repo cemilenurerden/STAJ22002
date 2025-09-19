@@ -1,0 +1,94 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-button fill="clear" (click)="goBack()" style="color: white; --padding-start: 0;">
+      <ion-icon name="arrow-back" style="font-size: 24px; color: white;"></ion-icon>
+    </ion-button>
+    <ion-title style="color: white;">🔔 Bildirim Ayarları</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="container">
+    
+    <!-- Rutin Hatırlatmalar -->
+    <ion-card>
+      <ion-card-header>  
+        <ion-card-subtitle>Haftalık hasta kontrol hatırlatmaları</ion-card-subtitle>
+        <br>
+        <ion-card-title style="font-size: 1.5rem;">📅 Rutin Hatırlatmalar</ion-card-title>
+      </ion-card-header>
+      <br>
+      
+      <ion-card-content>
+        <ion-item>
+          <ion-label>Rutin hatırlatmaları etkinleştir</ion-label>
+          <ion-toggle slot="end"
+            [(ngModel)]="settings.routineReminderEnabled"
+            (ionChange)="saveSettings()">
+          </ion-toggle>
+        </ion-item>
+        
+        <ion-item *ngIf="settings.routineReminderEnabled">
+          <ion-label>Hatırlatma saati</ion-label>
+          <ion-datetime 
+            [(ngModel)]="settings.routineReminderTime"
+            presentation="time"
+            (ionChange)="saveSettings()">
+          </ion-datetime>
+        </ion-item>
+        
+        <div *ngIf="settings.routineReminderEnabled" class="weekdays-section">
+          <ion-label class="weekdays-label">Hatırlatma günleri:</ion-label>
+          <div class="weekdays-grid">
+            <ion-checkbox 
+              *ngFor="let day of weekdays"
+              [checked]="day.checked"
+              (ionChange)="onWeekdayChange(day)">
+              {{ day.label }}
+            </ion-checkbox>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Kritik Uyarılar -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>Risk durumlarında anında bildirimler</ion-card-subtitle>
+        <br>
+        <ion-card-title style="font-size: 1.5rem; align-items: center; justify-content: center;">🚨 Kritik Uyarılar</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <ion-item>
+          <ion-label>Kritik uyarıları etkinleştir</ion-label>
+          <ion-toggle slot="end"
+            [(ngModel)]="settings.criticalLocalAlertsEnabled"
+            (ionChange)="saveSettings()">
+          </ion-toggle>
+        </ion-item>
+        
+        <ion-note color="warning" *ngIf="settings.criticalLocalAlertsEnabled">
+          <p>⚠️ Risk tespit edildiğinde anında bildirim alacaksınız</p>
+        </ion-note>
+      </ion-card-content>
+    </ion-card>
+
+    
+
+    <!-- Bilgi Kartı -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>ℹ️ Bilgi</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+                 <ion-note color="primary">
+           <p><strong>Rutin Hatırlatmalar:</strong> Seçilen günlerde ve saatte hasta kontrol hatırlatması alırsınız.</p>
+           <p><strong>Kritik Uyarılar:</strong> Risk tespit edildiğinde anında bildirim alırsınız.</p>
+         </ion-note>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

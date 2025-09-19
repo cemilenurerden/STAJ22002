@@ -1,0 +1,385 @@
+.menu-overlay ~ .modern-tab-bar {
+  display: none !important;
+}
+.search-bar-container {
+  background: #2b4a91;
+  border-radius: 0 0 100px 100px;
+}
+ion-header, ion-toolbar {
+  --background: #2b4a91 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  
+  
+}
+
+/* Header ve toolbar'ı tek parça mavi yap, çizgi ve gölgeyi kaldır */
+ion-header,
+ion-toolbar {
+  --background: #2b4a91 !important;
+  --border-width: 0 !important;
+  --border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* iOS ve MD temalarında header'ın kendi hairline çizgisini kapat */
+ion-header::after,
+.header-ios::after,
+.header-md::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  content: none !important;
+}
+
+/* Arama alanı taşıyıcısı da aynı mavi, tek parça görünüm */
+.search-bar-container {
+  background: #2b4a91;
+  border-radius: 0 0 100px 100px;
+}
+
+/* Arama çubuğu görünümü */
+ion-searchbar {
+  --background: #f3f3f3;
+  border-radius: 12px;
+  margin: 0 10px;
+}
+
+
+ion-toolbar {
+  --color: #333;
+  --border-width: 0 !important;
+}
+
+
+
+ion-searchbar {
+  --background: #f3f3f3;
+  border-radius: 12px;
+  margin: 0 10px;
+}
+
+.search-bar-container{
+  border-radius: 0 0 100px 100px;
+}
+
+
+// Profile Section Styles
+.profile-section {
+  background: white;
+  padding: 20px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #6a4c93;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-details {
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 2px;
+}
+
+.profile-surname {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+.profile-type {
+  font-size: 14px;
+  color: #6a4c93;
+  font-weight: 500;
+}
+
+.profile-edit {
+  padding: 8px;
+}
+
+// Menu Container Styles
+.menu-container {
+  background: white;
+  border-radius: 15px;
+  margin: 0 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.menu-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --background: white;
+  --border-color: #f0f0f0;
+  --border-width: 0 0 1px 0;
+  --border-style: solid;
+  --ripple-color: #6a4c93;
+  
+  &:last-child {
+    --border-width: 0;
+  }
+  
+  &:hover {
+    --background: #f8f9fa;
+  }
+}
+
+.menu-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.menu-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.menu-description {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.3;
+}
+
+.menu-alert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+// Legal Notice
+.legal-notice {
+  text-align: left;
+  padding: 20px 16px;
+  color: #999;
+  font-size: 12px;
+}
+
+// Modern Fullscreen Menu Styles
+.fullscreen-menu {
+  --width: 100%;
+  --height: 100%;
+  --border-radius: 0px;
+  --box-shadow: none;
+}
+
+.sidebar-menu-item {
+  background: white;
+  margin: 0 16px 8px 16px;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: #f0f0f0;
+    transform: translateX(4px);
+  }
+  
+  &:active {
+    background: #e8e8e8;
+    transform: scale(0.98);
+  }
+}
+
+.sidebar-menu-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  
+  span {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 480px) {
+  .profile-section {
+    padding: 16px;
+  }
+  
+  .menu-container {
+    margin: 0 12px;
+  }
+  
+  .menu-item {
+    --padding-start: 12px;
+    --padding-end: 12px;
+  }
+  
+  .menu-icon {
+    width: 36px;
+    height: 36px;
+    margin-right: 12px;
+  }
+  
+  .menu-title {
+    font-size: 15px;
+  }
+  
+  .menu-description {
+    font-size: 13px;
+  }
+  
+  .sidebar-modal {
+    --width: 280px;
+  }
+}
+
+// Custom Header Styles
+.custom-header {
+  --background: transparent;
+  background: #2b4a91;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  border: none;
+}
+
+.header-content {
+  background: #2b4a91;
+  padding: 0 16px 40px 16px;
+  border-radius: 0 0 20px 20px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 15px 0;
+}
+
+.menu-button {
+  --color: white;
+  --background: transparent;
+  --box-shadow: none;
+  --border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-button:hover {
+  --background: rgba(255, 255, 255, 0.1);
+}
+
+.header-title {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+
+.header-greeting {
+  color: white;
+  font-size: 16px;
+  font-weight: normal;
+  text-align: center;
+  margin-bottom: 20px;
+  opacity: 0.9;
+}
+
+.search-container {
+  margin: 0;
+}
+
+.custom-searchbar {
+  --background: white;
+  --border-radius: 15px;
+  --box-shadow: none;
+  --color: #333;
+  --placeholder-color: #999;
+  --icon-color: #666;
+  margin: 0;
+}
+
+.custom-searchbar ion-searchbar {
+  --background: white;
+  --border-radius: 15px;
+  --box-shadow: none;
+}
+
+/* Eski tab bar stilleri kaldırıldı - Navigation Dock ile değiştirildi */
+
+/* Ensure content is scrollable and not cut off by navigation */
+ion-content {
+  --padding-bottom: 80px;
+  overflow-y: auto;
+}
+
+/* Add extra space at the bottom for better scrolling experience */
+.card-container {
+  margin-bottom: 100px;
+}
+
+/* Theme support for home page */
+.home-header {
+  transition: all 0.3s ease;
+}
+
+.search-bar-container {
+  transition: all 0.3s ease;
+}
+
+.stats-section {
+  transition: all 0.3s ease;
+}
+
+/* Dark theme specific adjustments */
+.dark-theme {
+  .stats-section {
+    border: 1px solid var(--ion-border-color);
+  }
+}
+
+
+
+
+
